@@ -1,0 +1,15 @@
+# Сенека · Письмо I · О времени
+
+[**Скачать ролик**](https://github.com/Genocide12/youtube-studio/raw/refs/heads/stoicism-seneca/videos/001-time/downloads/seneca-01.mp4)　·　[**Скачать слайд-шоу**](https://github.com/Genocide12/youtube-studio/raw/refs/heads/stoicism-seneca/videos/001-time/downloads/slideshow.mp4)　·　[**Открыть галерею**](../frames/README.md)
+
+| Файл | Содержание |
+| --- | --- |
+| [seneca-01.mp4](seneca-01.mp4) | Первый выпуск с авторской озвучкой и музыкой, 72 с, 1080 × 1920 |
+| [slideshow.mp4](slideshow.mp4) | Слайд-шоу без звука и надписей, 60 с, 1080 × 1920 |
+| [frames-20.zip](frames-20.zip) | 20 изображений в JPG |
+| [gallery.html](../frames/gallery.html) | Галерея со свайпами. Скачай файл и открой в браузере |
+| [voice-test.wav](voice-test.wav) | Проба синтезированного голоса, 4,7 с |
+
+Если GitHub не показывает видео, открой файл и нажми **Download raw file**. На iPhone загруженный файл можно открыть в приложении «Файлы» → «Загрузки».
+
+[Листать по одному кадру](../frames/view/01.md)

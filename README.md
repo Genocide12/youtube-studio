@@ -1,6 +1,6 @@
 # YouTube Studio
 
-[**▦ Галерея · 20 кадров**](videos/001-time/frames/README.md)　 ·　 [**▶ Слайд-шоу**](videos/001-time/frames/slideshow.mp4)
+[**↓ Скачать выпуск**](videos/001-time/downloads/README.md)　 ·　 [**▦ Галерея · 20 кадров**](videos/001-time/frames/README.md)　 ·　 [**▶ Слайд-шоу**](videos/001-time/frames/slideshow.mp4)
 
 Единый русскоязычный YouTube-канал. Текущий цикл — стоицизм. Одна тематическая ветка, отдельные ветки по авторам; это разделение производства, а не разные YouTube-каналы.
 
