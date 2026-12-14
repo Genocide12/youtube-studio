@@ -1,22 +1,17 @@
-# Видеостудия
+# YouTube Studio
 
-## Первый шортс · За что колокол сослали в Сибирь?
+Единый русскоязычный YouTube-канал. Текущий цикл — стоицизм. Одна тематическая ветка, отдельные ветки по авторам; это разделение производства, а не разные YouTube-каналы.
 
-[Текст для озвучки](channels/rus-history/videos/004-uglich/voice.txt) · [Сценарий с разбивкой по времени](channels/rus-history/videos/004-uglich/) · [Источники](channels/rus-history/videos/004-uglich/sources.md) · [Описание для YouTube](channels/rus-history/videos/004-uglich/youtube.md)
+## Ветки
+- [stoicism](https://github.com/Genocide12/youtube-studio/tree/stoicism) — общий план цикла.
+- [stoicism-seneca](https://github.com/Genocide12/youtube-studio/tree/stoicism-seneca) — Сенека.
+- [stoicism-epictetus](https://github.com/Genocide12/youtube-studio/tree/stoicism-epictetus) — Эпиктет.
+- [stoicism-marcus-aurelius](https://github.com/Genocide12/youtube-studio/tree/stoicism-marcus-aurelius) — Марк Аврелий.
+- [stoicism-zeno](https://github.com/Genocide12/youtube-studio/tree/stoicism-zeno) — Зенон Китийский.
+- [stoicism-cleanthes](https://github.com/Genocide12/youtube-studio/tree/stoicism-cleanthes) — Клеанф.
+- [stoicism-chrysippus](https://github.com/Genocide12/youtube-studio/tree/stoicism-chrysippus) — Хрисипп.
+- [stoicism-musonius-rufus](https://github.com/Genocide12/youtube-studio/tree/stoicism-musonius-rufus) — Мусоний Руф.
 
-## Контент-план
+Формат: Shorts 9:16, 1080×1920, около минуты, русская авторская озвучка, синхронные субтитры, анимация, фоновая музыка с правами на публикацию. Проверяем первоисточники и различаем цитаты и пересказы. Для фрагментарных источников указываем свидетельство и степень уверенности.
 
-| Канал | Выпуск | Статус | Следующий шаг |
-|---|---|---|---|
-| Летописи Руси | [Угличский колокол](channels/rus-history/videos/004-uglich/) | Первый выпуск, сценарий | Проба голоса |
-| Летописи Руси | [003. Две даты Переяславля](channels/rus-history/videos/003-pereyaslavl/) | Отложен | Пересмотреть развязку |
-| Летописи Руси | [002. Белгородский кисель](channels/rus-history/videos/002-belgorod/) | В резерве | [Текст для тренировки](channels/rus-history/videos/002-belgorod/reading.txt) |
-| Летописи Руси | [001. Князь Олег](channels/rus-history/videos/001-oleg/) | Архивный черновик | Переработать сюжет и озвучку |
-
-[Скачать черновик об Олеге](channels/rus-history/videos/001-oleg/oleg.mp4?raw=true) · [Описание канала](channels/rus-history/branding/) · [Идеи](channels/rus-history/ideas/)
-
-Номер папки обозначает порядок создания проекта. Порядок публикаций задаёт контент-план.
-
-Для нового канала создайте папку в channels. Для каждого выпуска добавьте папку в videos своего канала, заполните [карточку](templates/episode.md) и добавьте строку в план.
-
-[Обзор видео и идеи по эпохам](channels/rus-history/ideas/research.md)
+Публикация: YouTube-канал ещё не подключён; ролики не опубликованы. Ключи и токены не хранить в Git. Большие медиаматериалы — Git LFS или отдельное медиахранилище.
