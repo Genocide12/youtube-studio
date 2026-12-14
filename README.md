@@ -1,6 +1,6 @@
 # YouTube Studio
 
-[**▦ Все 20 кадров**](https://github.com/Genocide12/youtube-studio/blob/stoicism-seneca/videos/001-time/frames/README.md)　 ·　 [**◀ Листать ▶**](https://github.com/Genocide12/youtube-studio/blob/stoicism-seneca/videos/001-time/frames/view/01.md)　 ·　 [**▶ Слайд-шоу**](https://github.com/Genocide12/youtube-studio/blob/stoicism-seneca/videos/001-time/frames/slideshow.mp4)
+[**↓ Сенека · Скачать выпуск**](https://github.com/Genocide12/youtube-studio/tree/stoicism-seneca/videos/001-time/downloads)　 ·　 [**▦ Все 20 кадров**](https://github.com/Genocide12/youtube-studio/blob/stoicism-seneca/videos/001-time/frames/README.md)　 ·　 [**◀ Листать ▶**](https://github.com/Genocide12/youtube-studio/blob/stoicism-seneca/videos/001-time/frames/view/01.md)　 ·　 [**▶ Слайд-шоу**](https://github.com/Genocide12/youtube-studio/blob/stoicism-seneca/videos/001-time/frames/slideshow.mp4)
 
 Единый русскоязычный YouTube-канал. Текущий цикл — стоицизм. Одна тематическая ветка, отдельные ветки по авторам; это разделение производства, а не разные YouTube-каналы.
 
