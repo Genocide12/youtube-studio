@@ -1,0 +1,182 @@
+name: Seneca III - pronunciation fix group 10
+on:
+  push:
+    branches: [stoicism-seneca]
+    paths: ['.github/workflows/seneca03-pronunciation-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: ['02']
+        language: [Russian]
+        style: [expressive]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU speech tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libsndfile1
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts==0.1.1 scipy 'numpy<2.4' faster-whisper==1.2.1 'huggingface_hub<1.0' 'av<17'
+      - name: Render individual takes with original profile
+        env:
+          PROFILE: ${{ matrix.profile }}
+          LANGUAGE: ${{ matrix.language }}
+          STYLE: ${{ matrix.style }}
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          profile=os.environ['PROFILE']
+          lang=os.environ['LANGUAGE']
+          ru=["Луцилий умудрился в одном письме назвать человека другом... и тут же поставить его дружбу под сомнение.","Он передал Сенеке письмо через друга. Но попросил не обсуждать с ним всё, что касается самого Луцилия.","Так ты называешь его другом или просто из вежливости?","Сенека иронизирует: в Риме и кандидатов на выборах называют достойными мужами. А незнакомца можно назвать господином, если забыл его имя.","Но настоящая дружба — совсем другое дело.","Подружившись, доверяй, суди же до того, как подружился.","Сенека напоминает наставление Теофраста: сначала оцени человека, а потом решай, стоит ли сближаться.","Если уже выбрал друга, говори с ним так же свободно, как с самим собой.","Сам же живи так честно, чтобы даже врагу нечего было поставить тебе в укор.","Доверие укрепляет верность. А постоянными подозрениями можно самому научить друга обманывать.","Одни готовы поведать свои тайны первому встречному. Другие не доверяют даже самым близким.","Обе крайности ошибочны. Доверять всем благороднее, а никому не доверять безопаснее.","Тот же принцип Сенека применяет к образу жизни.","Постоянная суета ещё не означает, что ты занят полезным делом. А нежелание двигаться — не настоящий покой.","Он вспоминает слова Помпония о людях, привыкших к темноте настолько, что даже при свете плохо видят.","Тому, кто привык отдыхать, нужно действовать. Тому, кто постоянно действует, нужно отдыхать.","Посмотри на природу. Она дала нам и день, и ночь.","А есть ли у тебя друг, с которым ты можешь быть таким же открытым, как наедине с собой?","В следующем письме поговорим о страхе смерти. Подписывайся."]
+          en=["In a single letter, Lucilius managed to call someone a friend, and immediately call that friendship into question.","He sent Seneca a letter through a friend, but asked him not to discuss everything concerning Lucilius with the messenger.","So, do you call him a friend, or are you just being polite?","Seneca points out the irony. In Rome, even candidates for election are called honorable men. And a stranger becomes 'sir' when you forget his name.","But true friendship is another matter entirely.","Once you have made a friend, trust him. Before making a friend, judge him.","Seneca recalls the advice of Theophrastus: judge a person first, and then decide whether to become close.","Once you have chosen a friend, speak to him as freely as you speak to yourself.","Live honestly enough that even an enemy would have nothing to hold against you.","Trust encourages loyalty. Constant suspicion can actually teach a friend to deceive you.","Some people will tell their secrets to the first stranger they meet. Others will not trust even those closest to them.","Both extremes are mistaken. The first is more generous, the second is safer.","Seneca applies the same principle to the way we live.","Constant activity does not mean you are doing useful work. And refusing to move is not true peace.","He recalls the words of Pomponius about people so accustomed to darkness that even in daylight they can hardly see.","Those who habitually rest need to act. Those who constantly act need to rest.","Look to nature. It gave us both day and night.","Do you have a friend with whom you can be as open as when you are alone?","In the next letter, we'll talk about the fear of death. Subscribe."]
+          import re, json
+          import numpy as np
+          from scipy.io import wavfile
+          style=os.environ['STYLE']
+          lines=ru if lang=='Russian' else en
+          # Keep identical speaker conditioning for every role within one preview.
+          groups=[[0],[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18]]
+          texts=[' '.join(lines[i].lstrip('— ') for i in g) for g in groups]
+          roles=["narrator","narrator","seneca","narrator","reflection","reflection","narrator","reflection","reflection","reflection","narrator","reflection","narrator","reflection","narrator","reflection","reflection","question","narrator"]
+          assert len(roles)==len(texts)
+          def diction(t,v):
+              if lang=='Russian':
+                  t=t.replace('Сене́ке','Сенеке').replace('подружи́вшись','подружившись')
+                  if v==1:
+                      for a,b in [('Сенеке','Се́неке'),('Сенека','Се́нека'),('Луцилий','Луци́лий'),('Луцилия','Луци́лия'),('Теофраста','Теофра́ста'),('Помпония','Помпо́ния'),('подружившись','подружи́вшись'),('подружился','подружи́лся'),('письме','письме́'),('дружбу','дру́жбу'),('подозрениями','подозре́ниями'),('доверяют','доверя́ют'),('благороднее','благоро́днее'),('безопаснее','безопа́снее'),('наедине','наедине́')]:
+                          t=t.replace(a,b)
+              if v==2:
+                  t=t.replace(' — ','. ').replace(': ','. ')
+              return t
+          folder=Path('automation')/('seneca'+profile)
+          source=(folder/'record.py').read_text()
+          assert 'language=["Russian"]*len(texts)' in source
+          source=source.replace('language=["Russian"]*len(texts)',f'language=["{lang}"]*len(texts)')
+          source=source.replace('if right-left>43:', 'if right-left>1000000:')
+          source=source.replace('non_streaming_mode=False','non_streaming_mode=True')
+          source=source.replace('max(75, int(max(map(len,texts))*1.55+35))','max(120, int(max(map(len,texts))*2.3+70))')
+          source=source.replace('    ts = time.monotonic()', '    ts = time.monotonic()\n    role = '+repr(roles)+'[int(pairs[0][0][1:3])]\n    temp = {"seneca":.60,"lucilius":.70,"reflection":.55,"narrator":.62,"question":.65}[role]')
+          source=re.sub(r'temperature=\.(64|74),','temperature=temp,',source).replace('subtalker_temperature=.78','subtalker_temperature=.70')
+          marker='        wavfile.write(out/(name+".wav"),rate,np.int16(x*32767))'
+          assert marker in source
+          speaker_check = [
+              '        scores=[]',
+              '        if len(x)>=rate//2:',
+              '            windows=[x]',
+              '            if len(x)>4*rate:',
+              '                windows += [x[j:j+3*rate] for j in range(0,len(x)-3*rate+1,2*rate)]',
+              '                windows.append(x[-3*rate:])',
+              '            for window in windows:',
+              '                try:',
+              '                    probe=model.create_voice_clone_prompt(ref_audio=(window.astype(np.float32),rate),x_vector_only_mode=True)',
+              '                    emb=probe[0].ref_spk_embedding.detach().float().reshape(1,-1).cpu()',
+              '                    ref=voice[0].ref_spk_embedding.detach().float().reshape(1,-1).cpu()',
+              '                    scores.append(float(torch.nn.functional.cosine_similarity(emb,ref).item()))',
+              '                except Exception as e:',
+              '                    print("speaker check failed",name,str(e),flush=True)',
+              '                    scores=[]',
+              '                    break',
+              '        np.save(out/(name+".speaker.npy"),np.asarray(scores,dtype=np.float32))',
+          ]
+          source=source.replace(marker,marker+'\n'+'\n'.join(speaker_check))
+          # Ensure the generated script compiles before inference.
+          compile(source,'record_03_story.py','exec')
+          script=folder/'record_03_story.py'
+          script.write_text(source)
+          (folder/'takes').mkdir(exist_ok=True)
+          target=texts[9]
+          variants=[target,target.replace('подозрениями','подазрениями'),target.replace('подозрениями','подозре-ниями')]
+          batches=['\n'.join(f'g09v{v} {t}' for v,t in enumerate(variants))]
+          (folder/'takes'/'episode03_story.txt').write_text('\n\n'.join(batches))
+          subprocess.run(['python',str(script),'episode03_story'],check=True)
+          from faster_whisper import WhisperModel
+          import unicodedata
+          asr=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=2)
+          def words(t):
+              t=unicodedata.normalize('NFD',t.lower().replace('ё','е'))
+              t=''.join(c for c in t if unicodedata.category(c)!='Mn')
+              return re.findall(r'[a-zа-я0-9]+',t)
+          def wer(a,b):
+              a,b=words(a),words(b)
+              row=list(range(len(b)+1))
+              for i,x in enumerate(a,1):
+                  new=[i]
+                  for j,y in enumerate(b,1):new.append(min(new[-1]+1,row[j]+1,row[j-1]+(x!=y)))
+                  row=new
+              return row[-1]/max(1,len(a))
+          rate=24000
+          root=Path('audition');root.mkdir(exist_ok=True)
+          tracks=[];manifest=[];rejected=[]
+          for i,(t,role) in enumerate(zip(texts,roles)):
+              if i!=9: continue
+              candidates=[];all_takes=[]
+              for v in range(3):
+                  path=Path(f'output/g{i:02d}v{v}.wav')
+                  sr,x=wavfile.read(path);assert sr==rate
+                  x=x.astype(np.float32)/32768
+                  dur=len(x)/rate
+                  if not np.isfinite(x).all() or dur<.3 or np.max(np.abs(x))<.005:continue
+                  scores=np.load(path.with_suffix('.speaker.npy'))
+                  if len(scores) and np.isfinite(scores).all():
+                      full=float(scores[0]);minimum=float(scores.min())
+                  else:full=-1.;minimum=-1.
+                  seg,_=asr.transcribe(str(path),language='ru' if lang=='Russian' else 'en',beam_size=3,condition_on_previous_text=False,temperature=0)
+                  transcript=' '.join(s.text.strip() for s in seg)
+                  error=wer(t,transcript)
+                  info=dict(take=v+1,full_similarity=full,min_similarity=minimum,word_error=error,transcript=transcript,duration=dur)
+                  all_takes.append(info)
+                  subprocess.run(['ffmpeg','-v','error','-y','-i',str(path),'-b:a','128k',str(root/f'g{i:02d}-take{v+1}.mp3')],check=True)
+                  # Heuristic floor, not a validated biometric identity decision.
+                  if full>=.50 and minimum>=.45 and error<=.10:
+                      candidates.append((.65*full+.35*minimum-.35*error,v,path,dur,info))
+              if not candidates:
+                  rejected.append(i)
+                  manifest.append(dict(group=i,text=t,role=role,status='needs_review',takes=all_takes))
+                  continue
+              _,v,path,dur,info=max(candidates,key=lambda p:p[0])
+              tempo={'narrator':1.01,'seneca':.97,'lucilius':1.055,'reflection':.96,'question':.96}[role]
+              gain={'narrator':0,'seneca':.35,'lucilius':.75,'reflection':.15,'question':.3}[role]
+              # Deliberate comedy beats and question-answer separation.
+              pause=.55 if t.endswith('?') else .60 if i in (2,3,11,16) else .40 if role=='reflection' else .22
+              raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(path),'-af',f'atempo={tempo},volume={gain}dB,alimiter=limit=0.95:level=false','-ar',str(rate),'-ac','1','-f','s16le','pipe:1'])
+              wave=np.frombuffer(raw,dtype=np.int16)
+              start=sum(len(a) for a in tracks)/rate
+              tracks.append(wave)
+              if i<len(texts)-1:tracks.append(np.zeros(round(rate*pause),dtype=np.int16))
+              manifest.append(dict(group=i,text=t,role=role,status='candidate_pass',start=start,end=start+len(wave)/rate,selected=info,tempo=tempo,gain_db=gain,pause=pause,takes=all_takes))
+          Path('audition-manifest.json').write_text(json.dumps(dict(profile=profile,language=lang,rejected=rejected,groups=manifest,note='Similarity and ASR are heuristic gates; human review of accent, voice, and acting still required.'),ensure_ascii=False,indent=2))
+          Path('preview-script.txt').write_text('\n'.join(texts))
+          if not rejected and tracks:
+              wavfile.write('preview.wav',rate,np.concatenate(tracks))
+              name=f'seneca03-pronunciation-{profile}-{lang.lower()}.mp3'
+              subprocess.run(['ffmpeg','-v','error','-y','-i','preview.wav','-af','loudnorm=I=-16:TP=-1.5:LRA=8','-b:a','128k',name],check=True)
+          else:
+              print('No complete preview: groups need review',rejected,flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca03-pronunciation-${{ matrix.profile }}-${{ matrix.language }}
+          path: |
+            seneca03-pronunciation-*.mp3
+            audition/*.mp3
+            audition-manifest.json
+            preview-script.txt
+          retention-days: 7
+          if-no-files-found: error
