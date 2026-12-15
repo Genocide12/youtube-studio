@@ -1,4 +1,4 @@
-name: Seneca III - story voice profile 02
+name: Seneca III - faithful letter story voice 02
 on:
   push:
     branches: [stoicism-seneca]
@@ -43,23 +43,23 @@ jobs:
           import subprocess
           profile=os.environ['PROFILE']
           lang=os.environ['LANGUAGE']
-          ru=["Мишка решил проверить своих друзей. И чуть не остался без единственного настоящего.","Дед, у меня сто друзей!","А кто поможет тебе перенести шкаф?","Мишка написал всем. Ответил только Пашка.","А вдруг он просто хочет мой велосипед?","Весь день Мишка следил за другом. Даже отдыхать не успел.","Вечером Пашка пришёл с отвёрткой.","Ну что, нашёл предателя?","Нет. Зато шкаф мы так и не перенесли.","В третьем письме к Луцилию Сенека советовал:","Подружившись, доверяй, суди же до того, как подружился.","Не доверяй всем подряд. Но и не ищи обман там, где его нет.","С другом говори так же открыто, как с самим собой. И живи так, чтобы не стыдиться своих поступков.","Даже отдых требует меры. Суета ещё не труд. А безделье ещё не покой.","Паш, завтра шкаф перенесём?","Сегодня. А то я у вас ещё с первого выпуска времени жду.","А ты умеешь доверять тем, кого сам выбрал?","В следующем выпуске поговорим о страхе смерти. Подписывайся!"]
-          en=["Misha decided to test his friends. And almost lost the only real one.","Grandpa, I've got a hundred friends!","And who's going to help you move that wardrobe?","Misha messaged everyone. Only Pasha replied.","What if he just wants my bike?","Misha spent all day watching his friend. He didn't even get a chance to rest.","That evening, Pasha showed up with a screwdriver.","Well, did you find your traitor?","No. And we still haven't moved the wardrobe.","In his third letter to Lucilius, Seneca gave this advice.","After making a friend, trust him. Before making a friend, judge him.","Don't trust everyone you meet. But don't go looking for betrayal where there is none.","Speak to a friend as freely as you speak to yourself. And live so you need not be ashamed of your actions.","Even rest needs balance. Restlessness isn't work. And doing nothing isn't peace.","Pasha, shall we move it tomorrow?","Today. I've been waiting for you to find the time since episode one.","Can you trust the people you chose to let into your life?","Next time, we'll talk about the fear of death. Subscribe!"]
+          ru=["Мишка попросил друга передать деду записку. А в ней было одно странное условие.","Так... Пашке ничего не рассказывать. А Пашка тебе кто?","Лучший друг!","Понятно. Лучший почтальон.","Мишка весь день подозревал, что Пашка прочитал записку. А тот уже обиделся.","Почти две тысячи лет назад Луцилий сделал то же самое. И Сенека ответил ему:","Подружившись, доверяй, суди же до того, как подружился.","Сначала узнай человека. А если выбрал другом, не бойся делиться с ним своими мыслями и заботами.","Подозрениями можно самому подтолкнуть друга к обману. Но и первому встречному открывать душу не стоит.","И живи честно, чтобы не стыдиться даже перед самим собой.","Уже стемнело. Мишка всё ещё расследовал преступление, которого не было.","Ты сегодня хоть что-нибудь сделал? Отдохнул?","Нет. Я был занят!","Сенека сравнивал крайности в дружбе с крайностями в жизни. Суета не равна делу, а лень не равна покою.","Природа создала и день, и ночь. Нужно уметь и действовать, и отдыхать.","Мишка наконец позвал Пашку и показал записку.","Я сломал деду шахматного коня. Боялся, что ты будешь смеяться.","Пашка достал клей. А дед поставил чайник.","Ну вот. Коня спасли. Осталось спасти твою дружбу.","А кому ты можешь рассказать о своих ошибках?","В следующем выпуске поговорим о страхе смерти. Подписывайся!"]
+          en=["Misha asked a friend to deliver a note to Grandpa. It contained one strange condition.","Let's see. Don't tell Pasha anything. So who is Pasha to you?","My best friend!","I see. Your best mailman.","Misha spent all day suspecting Pasha had read the note. Pasha was getting upset.","Nearly two thousand years ago, Lucilius did the very same thing. And Seneca replied:","Once you have made a friend, trust him. Judge him before you make him your friend.","Get to know someone first. Once you choose them as a friend, don't be afraid to share your thoughts and worries.","Your own suspicions can push a friend towards deceit. But you shouldn't pour your heart out to every stranger, either.","And live honestly, so you have nothing to be ashamed of, even before yourself.","It was already dark. Misha was still investigating a crime that had never happened.","Did you actually get anything done today? Did you even rest?","No. I was busy!","Seneca compared extremes in friendship with extremes in life. Being busy isn't the same as doing something, and laziness isn't peace.","Nature gave us both day and night. We need to know how to act, and how to rest.","Misha finally called Pasha over and showed him the note.","I broke Grandpa's chess knight. I was afraid you'd laugh at me.","Pasha pulled out some glue. Grandpa put the kettle on.","There we go. The knight is saved. Now let's save your friendship.","Who can you tell about your own mistakes?","Next time, we'll talk about the fear of death. Subscribe!"]
           import re, json
           import numpy as np
           from scipy.io import wavfile
           style=os.environ['STYLE']
           lines=ru if lang=='Russian' else en
           # Keep identical speaker conditioning for every role within one preview.
-          groups=[[0],[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17]]
+          groups=[[0],[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[20]]
           texts=[' '.join(lines[i].lstrip('— ') for i in g) for g in groups]
-          roles=["narrator","lucilius","seneca","narrator","lucilius","narrator","narrator","seneca","lucilius","narrator","reflection","reflection","reflection","reflection","lucilius","seneca","question","narrator"]
+          roles=["narrator","seneca","lucilius","seneca","narrator","narrator","reflection","reflection","reflection","reflection","narrator","seneca","lucilius","reflection","reflection","narrator","lucilius","narrator","seneca","question","narrator"]
           assert len(roles)==len(texts)
           def diction(t,v):
               if lang=='Russian':
                   t=t.replace('Сене́ке','Сенеке').replace('подружи́вшись','подружившись')
                   if v==1:
-                      for a,b in [('Сенеке','Се́неке'),('Сенека','Се́нека'),('Луцилий','Луци́лий'),('подружившись','подружи́вшись'),('подружился','подружи́лся'),('свитков','свитко́в'),('черновики','черновики́'),('чернила','черни́ла'),('отвёрткой','отвёрткой'),('предателя','преда́теля'),('поступков','посту́пков'),('безделье','без­де́лье'.replace(chr(173),''))]:
+                      for a,b in [('Сенека','Се́нека'),('Луцилий','Луци́лий'),('подружившись','подружи́вшись'),('подружился','подружи́лся'),('записку','запи́ску'),('подозревал','подозрева́л'),('обиделся','оби́делся'),('заботами','забо́тами'),('подтолкнуть','подтолкну́ть'),('стыдиться','стыди́ться'),('расследовал','рассле́довал'),('шахматного','ша́хматного'),('коня','коня́'),('чайник','ча́йник')]:
                           t=t.replace(a,b)
               if v==2:
                   t=t.replace(' — ','. ').replace(': ','. ')
@@ -151,7 +151,7 @@ jobs:
               tempo={'narrator':1.01,'seneca':.97,'lucilius':1.055,'reflection':.96,'question':.96}[role]
               gain={'narrator':0,'seneca':.35,'lucilius':.75,'reflection':.15,'question':.3}[role]
               # Deliberate comedy beats and question-answer separation.
-              pause=.55 if t.endswith('?') else .60 if i in (4,11,16) else .40 if role=='reflection' else .22
+              pause=.55 if t.endswith('?') else .60 if i in (3,12,16,18) else .40 if role=='reflection' else .22
               raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(path),'-af',f'atempo={tempo},volume={gain}dB,alimiter=limit=0.95:level=false','-ar',str(rate),'-ac','1','-f','s16le','pipe:1'])
               wave=np.frombuffer(raw,dtype=np.int16)
               start=sum(len(a) for a in tracks)/rate
@@ -162,16 +162,16 @@ jobs:
           Path('preview-script.txt').write_text('\n'.join(texts))
           if not rejected:
               wavfile.write('preview.wav',rate,np.concatenate(tracks))
-              name=f'seneca03-story-{profile}-{lang.lower()}.mp3'
+              name=f'seneca03-letter3-v2-{profile}-{lang.lower()}.mp3'
               subprocess.run(['ffmpeg','-v','error','-y','-i','preview.wav','-af','loudnorm=I=-16:TP=-1.5:LRA=8','-b:a','128k',name],check=True)
           else:
               print('No complete preview: groups need review',rejected,flush=True)
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: seneca03-story-${{ matrix.profile }}-${{ matrix.language }}
+          name: seneca03-letter3-v2-${{ matrix.profile }}-${{ matrix.language }}
           path: |
-            seneca03-story-*.mp3
+            seneca03-letter3-v2-*.mp3
             audition/*.mp3
             audition-manifest.json
             preview-script.txt
