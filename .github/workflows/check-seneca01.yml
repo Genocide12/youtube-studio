@@ -1,0 +1,38 @@
+name: Сенека · Проверка собранного звука
+on:
+  push:
+    branches: [stoicism-seneca]
+    paths: ['.github/workflows/check-seneca01.yml']
+permissions:
+  contents: read
+jobs:
+  listen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -q faster-whisper==1.2.1 'huggingface_hub<1.0' 'av<17'
+      - name: Независимое распознавание звука и пауз после монтажа
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: |
+          python -u - <<'PY'
+          from faster_whisper import WhisperModel
+          from faster_whisper.audio import decode_audio
+          import numpy as np
+          path="videos/001-time/downloads/seneca-01-synth.mp4"
+          sound=decode_audio(path,sampling_rate=16000)
+          print("Duration:",len(sound)/16000,"peak",float(abs(sound).max()))
+          model=WhisperModel("turbo",device="cpu",compute_type="int8",cpu_threads=2)
+          for begin,end in [(0,len(sound)/16000),(7.63,14.30),(25.05,29.9),(37.0,45.30),(53.1,58.06)]:
+              a=sound[round(begin*16000):round(end*16000)]
+              segments,_=model.transcribe(a,language="ru",beam_size=5,word_timestamps=True,condition_on_previous_text=False,temperature=0)
+              for segment in segments:
+                  print("CHECK",begin," ".join(f"{w.start+begin:.2f}-{w.end+begin:.2f}{w.word}" for w in segment.words))
+          PY
