@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: stoicism-seneca
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -51,7 +51,7 @@ jobs:
           style=os.environ['STYLE']
           lines=ru if lang=='Russian' else en
           # Keep identical speaker conditioning for every role within one preview.
-          groups=[[0,1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16,17],[18],[19],[20],[21]]
+          groups=[[0,1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15,16],[17],[18],[19],[20],[21]]
           texts=[' '.join(lines[i].lstrip('— ') for i in g) for g in groups]
           roles=['narrator','seneca','narrator','seneca','lucilius','reflection','reflection','reflection','reflection','narrator','seneca','lucilius','reflection','reflection','reflection','lucilius','seneca','question','narrator','narrator']
           assert len(roles)==len(texts)
@@ -77,7 +77,7 @@ jobs:
           assert marker in source
           speaker_check = [
               '        scores=[]',
-              '        if len(x)>=rate:',
+              '        if len(x)>=rate//2:',
               '            windows=[x]',
               '            if len(x)>4*rate:',
               '                windows += [x[j:j+3*rate] for j in range(0,len(x)-3*rate+1,2*rate)]',
