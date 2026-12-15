@@ -1,0 +1,73 @@
+name: Seneca III - reuse original like and subscribe animation
+on:
+  push:
+    branches: [stoicism-seneca]
+    paths: ['.github/workflows/seneca03-reuse-outro.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49614811329
+          name: seneca03-bilingual-picture-master
+          path: picture
+      - name: Install video tools
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends ffmpeg
+      - name: Reuse the channel closing sequence
+        run: |
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          P=Path
+          out=P('outro-review');out.mkdir()
+          first=P('videos/001-time/downloads/seneca-01-final.mp4')
+          second=P('videos/002-reading/downloads/seneca-02-final.mp4')
+          master=P('picture/seneca03-picture-master.mp4')
+          def ff(*args):
+              subprocess.run(['ffmpeg','-hide_banner','-v','error','-nostdin','-y',*map(str,args)],check=True)
+          def probe(p):
+              return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)]))
+          sources={}
+          for key,path in [('episode1',first),('episode2',second)]:
+              duration=float(probe(path)['format']['duration'])
+              sources[key]=dict(path=str(path),duration=duration)
+              # Review the actual previous closing animation, not a newly invented replacement.
+              ff('-ss',max(0,duration-8),'-i',path,'-map','0:v:0','-an','-vf','fps=1,scale=270:480,tile=4x2','-frames:v',1,out/(key+'-outro-contact.jpg'))
+          # Episode II storyboard explicitly identifies the channel endcard at 00:50.3.
+          # Reuse its original frames and motion verbatim, without old narration or music.
+          start=50.3
+          end=float(probe(second)['format']['duration'])
+          assert 1<end-start<15,(start,end)
+          n=min(124,round((end-start)*30))
+          assert n>=30
+          ff('-ss',start,'-i',second,'-map','0:v:0','-an','-vf','fps=30,scale=1080:1920,setsar=1,format=yuv420p','-frames:v',n,'-c:v','libx264','-preset','veryfast','-crf',18,out/'original-cta.mp4')
+          actual=int(probe(out/'original-cta.mp4')['streams'][0]['nb_frames'])
+          assert actual>=30
+          # Keep the locked 3734-frame voice timeline: replace only the last endcard frames.
+          keep=3734-actual
+          ff('-i',master,'-i',out/'original-cta.mp4','-filter_complex',f'[0:v]trim=end_frame={keep},setpts=PTS-STARTPTS[v0];[1:v]setpts=PTS-STARTPTS[v1];[v0][v1]concat=n=2:v=1:a=0[v]','-map','[v]','-an','-c:v','libx264','-preset','veryfast','-crf',18,'-pix_fmt','yuv420p','-movflags','+faststart',out/'seneca03-picture-with-original-cta.mp4')
+          info=probe(out/'seneca03-picture-with-original-cta.mp4')
+          video=info['streams'][0]
+          assert int(video['nb_frames'])==3734,video
+          assert (video['width'],video['height'])==(1080,1920)
+          ff('-xerror','-i',out/'seneca03-picture-with-original-cta.mp4','-f','null','-')
+          (out/'outro-report.json').write_text(json.dumps(dict(sources=sources,source_start=start,source_frames=actual,insert_frame=keep,total_frames=3734,note='Original episode II closing visuals reused without audio. Review contact sheets for like/subscribe animation and any embedded Russian lettering before publication.'),indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca03-original-cta-review
+          path: outro-review/
+          if-no-files-found: error
+          retention-days: 7
