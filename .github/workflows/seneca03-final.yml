@@ -1,0 +1,60 @@
+name: Сенека · Финальный монтаж письма III
+on:
+  push:
+    branches: [stoicism-seneca]
+    paths: ['automation/seneca03/render.py']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: seneca-03-final
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install montage dependencies
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends ffmpeg fonts-dejavu-core
+          python -m pip install --quiet numpy scipy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49537334548
+          pattern: three-*
+          merge-multiple: true
+          path: takes
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49538288991
+          name: three-variants
+          path: takes
+      - name: Assemble and validate
+        run: |
+          python -u automation/seneca03/render.py
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration,size -of json videos/003-friendship/downloads/seneca-03-final.mp4
+          ffmpeg -v error -xerror -i videos/003-friendship/downloads/seneca-03-final.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca-03-final
+          path: |
+            videos/003-friendship/downloads/seneca-03-final.mp4
+            videos/003-friendship/downloads/seneca-03-voice.m4a
+            videos/003-friendship/downloads/seneca-03.srt
+            videos/003-friendship/storyboard.md
+          if-no-files-found: error
+          retention-days: 7
+      - name: Save verified files to episode branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/003-friendship/downloads/seneca-03-final.mp4 videos/003-friendship/downloads/seneca-03-voice.m4a videos/003-friendship/downloads/seneca-03.srt videos/003-friendship/storyboard.md
+          git commit -m "Сенека III: финальный монтаж и субтитры"
+          git push origin HEAD:stoicism-seneca
