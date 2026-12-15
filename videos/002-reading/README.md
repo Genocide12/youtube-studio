@@ -1,6 +1,6 @@
 # Сенека · Письмо II к Луцилию · О чтении
 
-**[▶ Второй выпуск](downloads/seneca-02-final.mp4)**　·　[Голос без музыки](downloads/seneca-02-voice.m4a)　·　[Заставка](downloads/seneca-02-intro.mp4)
+[**Смотреть на YouTube**](https://www.youtube.com/watch?v=bgofCwukD1I)　·　**[▶ Второй выпуск](downloads/seneca-02-final.mp4)**　·　[Голос без музыки](downloads/seneca-02-voice.m4a)　·　[Заставка](downloads/seneca-02-intro.mp4)
 
 54 секунды · 1080 × 1920 · 30 кадров/с
 

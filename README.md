@@ -2,7 +2,7 @@
 
 ## [II · О чтении](videos/002-reading/README.md)
 
-[**▶ Выпуск**](videos/002-reading/downloads/seneca-02-final.mp4)　 ·　 [**Голос без музыки**](videos/002-reading/downloads/seneca-02-voice.m4a)　 ·　 [**Галерея**](videos/002-reading/frames/README.md)　 ·　 [**Слайд-шоу**](videos/002-reading/downloads/slideshow.mp4)
+[**Смотреть на YouTube**](https://www.youtube.com/watch?v=bgofCwukD1I)　·　[**▶ Выпуск**](videos/002-reading/downloads/seneca-02-final.mp4)　 ·　 [**Голос без музыки**](videos/002-reading/downloads/seneca-02-voice.m4a)　 ·　 [**Галерея**](videos/002-reading/frames/README.md)　 ·　 [**Слайд-шоу**](videos/002-reading/downloads/slideshow.mp4)
 
 ## [I · О времени](https://www.youtube.com/watch?v=hgNCplJtP-Q)
 
