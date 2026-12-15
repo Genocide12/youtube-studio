@@ -1,0 +1,108 @@
+name: Seneca III - English voice comparison
+on:
+  push:
+    branches: [stoicism-seneca]
+    paths:
+      - '.github/workflows/seneca03-english.yml'
+      - 'videos/003-friendship/voice-en.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seneca03-english
+  cancel-in-progress: false
+jobs:
+  narration:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: ['01', '02']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PROFILE: ${{ matrix.profile }}
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing synthesis stack
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends ffmpeg libsndfile1 sox
+          python -m pip install --quiet torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet qwen-tts==0.1.1 soundfile scipy "numpy<2.4"
+      - name: Generate English lines with the original voice pipeline
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          folder = Path("automation") / ("seneca" + os.environ["PROFILE"])
+          original = (folder / "record.py").read_text()
+          marker = 'language=["Russian"]*len(texts)'
+          assert original.count(marker) == 1
+          script = original.replace(marker, 'language=["English"]*len(texts)')
+          (folder / "record-en.py").write_text(script)
+          lines = Path("videos/003-friendship/voice-en.txt").read_text().splitlines()
+          lines = [x.strip() for x in lines if x.strip()]
+          assert len(lines) == 12
+          batches = [lines[i:i+2] for i in range(0, len(lines), 2)]
+          k = 0
+          blocks = []
+          for batch in batches:
+              block = []
+              for line in batch:
+                  k += 1
+                  block.append(f"line{k:02d} {line}")
+              blocks.append("\n".join(block))
+          (folder / "takes" / "english.txt").write_text("\n\n".join(blocks)+"\n")
+          PY
+          python -u "automation/seneca${PROFILE}/record-en.py" english
+      - name: Assemble narration without music and verify
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          import numpy as np
+          from scipy.io import wavfile
+          lines = [x.strip() for x in Path("videos/003-friendship/voice-en.txt").read_text().splitlines() if x.strip()]
+          root = Path("output")
+          segments = []
+          timeline = []
+          offset = 0
+          for i, text in enumerate(lines, 1):
+              rate, audio = wavfile.read(root / f"line{i:02d}.wav")
+              assert rate == 24000 and audio.ndim == 1 and audio.dtype == np.int16
+              assert len(audio) > rate*0.25 and np.max(np.abs(audio.astype(np.int32))) > 100
+              timeline.append({"line": i, "text": text, "start_seconds": offset/rate, "end_seconds": (offset+len(audio))/rate})
+              segments.append(audio)
+              offset += len(audio)
+              if i < len(lines):
+                  pause = np.zeros(round(rate*(0.18 if i in (6,7,8) else 0.28)), np.int16)
+                  segments.append(pause)
+                  offset += len(pause)
+          full = np.concatenate(segments)
+          assert 25 < len(full)/rate < 120, len(full)/rate
+          wavfile.write(root / "seneca03-en.wav", rate, full)
+          (root / "timeline.json").write_text(json.dumps(timeline, indent=2, ensure_ascii=False))
+          print("Narration seconds:", len(full)/rate)
+          PY
+          ffmpeg -v error -xerror -i output/seneca03-en.wav -codec:a libmp3lame -b:a 192k output/seneca03-en.mp3
+          ffmpeg -v error -xerror -i output/seneca03-en.mp3 -f null -
+          ffprobe -v error -show_entries format=duration -of json output/seneca03-en.mp3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca03-en-profile-${{ matrix.profile }}
+          path: |
+            output/seneca03-en.wav
+            output/seneca03-en.mp3
+            output/line*.wav
+            output/timeline.json
+          if-no-files-found: error
+          retention-days: 14
