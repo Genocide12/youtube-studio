@@ -1,0 +1,65 @@
+name: Seneca III - preserve project assets
+on:
+  push:
+    branches: [stoicism-seneca]
+    paths: ['.github/workflows/seneca03-persist-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: seneca03-preserve
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49627046837
+          name: seneca03-trust-cta-02-Russian
+          path: work/ru
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49627046837
+          name: seneca03-trust-cta-02-English
+          path: work/en
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49615750661
+          name: seneca03-original-cta-review
+          path: work/picture
+      - name: Save approved assets to repository
+        run: |
+          python3 - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          root=Path('videos/003-friendship/production')
+          root.mkdir(parents=True,exist_ok=True)
+          for lang,full in [('ru','russian'),('en','english')]:
+              folder=Path('work')/lang
+              m=json.loads((folder/'audition-manifest.json').read_text())
+              assert m['profile']=='02' and not m['rejected']
+              g=m['groups'][0]
+              assert g['selected']['word_error']==0
+              shutil.copy2(folder/f'seneca03-trust-cta-02-{full}.mp3',root/f'closing-{lang}.mp3')
+              (root/f'closing-{lang}.json').write_text(json.dumps(g,ensure_ascii=False,indent=2))
+          shutil.copy2('work/picture/original-cta.mp4',root/'episode-II-original-outro.mp4')
+          (root/'README.md').write_text("""# Episode III — production archive
+          Latest closing voice lines, profile 02; original episode II outro.
+          These are working assets, not the finished or published video.
+          Original animation timings must be aligned with the two languages.
+          Prior source runs: 49627046837, 49615750661.
+          """)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/003-friendship/production
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive episode III approved closing voices and original channel outro"
+            git push origin HEAD:stoicism-seneca
+          fi
