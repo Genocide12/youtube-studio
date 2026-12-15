@@ -1,0 +1,46 @@
+name: Сенека · Запись второго письма
+on:
+  push:
+    branches: [stoicism-seneca]
+    paths: ['automation/seneca02/takes/*.txt']
+permissions:
+  contents: read
+concurrency:
+  group: seneca-02-voice
+  cancel-in-progress: false
+jobs:
+  record:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [feast, friend]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Подготовить синтез
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends ffmpeg libsndfile1 fonts-dejavu-core sox
+          python -m pip install --quiet torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet qwen-tts==0.1.1 soundfile scipy "numpy<2.4"
+      - name: Записать дубли отдельно
+        env:
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_DISABLE_XET: '1'
+        run: |
+          cp automation/seneca01/record.py automation/seneca02/record.py
+          python -u automation/seneca02/record.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: takes-${{ matrix.part }}
+          path: output/*.wav
+          if-no-files-found: error
+          retention-days: 3
