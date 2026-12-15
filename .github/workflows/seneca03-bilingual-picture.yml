@@ -1,0 +1,75 @@
+name: Seneca III - bilingual picture master
+on:
+  push:
+    branches: [stoicism-seneca]
+    paths: ['.github/workflows/seneca03-bilingual-picture.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install render tools
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends ffmpeg fonts-dejavu-core
+      - name: Render shared picture to approved bilingual timeline
+        run: |
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          P=Path
+          out=P('bilingual-picture')
+          out.mkdir()
+          frames=P('videos/003-friendship/frames')
+          boundaries=[0,224,447,593,939,1074,1257,1480,1652,1817,2068,2284,2491,2592,2815,3050,3247,3385,3610,3734]
+          # Original Roman illustrations; cutaways reflect the source letter rather than the rejected fictional plot.
+          scenes=[[12,3,5],[9,10,11],[4,2],[8,13,7],[1],[14,15],[22,13],[21,16],[17,20],[6,5,14],[18,21],[15,22],[13],[23,24,17],[12,28],[13,16],[28,10],[14,27],[28]]
+          assert len(scenes)==len(boundaries)-1
+          def ff(*args):
+              subprocess.run(['ffmpeg','-hide_banner','-v','error','-nostdin','-y',*map(str,args)],check=True)
+          shots=[]
+          files=[]
+          for i,scene in enumerate(scenes):
+              a,b=boundaries[i:i+2]
+              for j,frame in enumerate(scene):
+                  start=a+(b-a)*j//len(scene)
+                  stop=a+(b-a)*(j+1)//len(scene)
+                  n=stop-start
+                  assert n>0
+                  src=frames/f'{frame:02d}.jpg'
+                  assert src.is_file(),src
+                  clip=out/f'shot-{len(shots):03d}.mp4'
+                  z=f'1.025+0.055*on/{max(1,n-1)}' if len(shots)%2==0 else f'1.08-0.055*on/{max(1,n-1)}'
+                  vf=f"scale=1440:2560:force_original_aspect_ratio=increase,crop=1440:2560,zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s=1080x1920:fps=30,setsar=1"
+                  # Language-neutral title, no permanently embedded single-language captions.
+                  if i==0 and j==0:
+                      vf+=",drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf:text='SENECA III':fontcolor=white:fontsize=76:borderw=3:bordercolor=black@0.8:x=(w-text_w)/2:y=h*0.12"
+                  ff('-filter_threads',2,'-i',src,'-vf',vf,'-frames:v',n,'-an','-c:v','libx264','-preset','veryfast','-crf',19,'-threads',2,'-pix_fmt','yuv420p',clip)
+                  files.append(clip)
+                  shots.append(dict(group=i+1,source_frame=frame,start_frame=start,end_frame=stop))
+          listing=out/'concat.txt'
+          listing.write_text(''.join("file '"+p.resolve().as_posix()+"'\n" for p in files))
+          movie=out/'seneca03-picture-master.mp4'
+          ff('-f','concat','-safe',0,'-i',listing,'-map','0:v:0','-c:v','copy','-movflags','+faststart',movie)
+          info=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_entries','stream=nb_read_frames,width,height,r_frame_rate,codec_name','-of','json',str(movie)]))
+          video=info['streams'][0]
+          assert int(video['nb_read_frames'])==3734,video
+          assert (video['width'],video['height'])==(1080,1920)
+          ff('-xerror','-i',movie,'-f','null','-')
+          (out/'picture-timeline.json').write_text(json.dumps(dict(fps=30,frames=3734,duration=3734/30,shots=shots,validation=info),indent=2))
+          print('Verified',len(shots),'shots and',3734,'frames')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca03-bilingual-picture-master
+          path: |
+            bilingual-picture/seneca03-picture-master.mp4
+            bilingual-picture/picture-timeline.json
+          if-no-files-found: error
+          retention-days: 7
