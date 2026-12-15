@@ -1,0 +1,170 @@
+name: Seneca III - media preparation (free CPU)
+on:
+  push:
+    branches: [stoicism-seneca]
+    paths: ['.github/workflows/seneca03-media-preparation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seneca03-media-preparation
+  cancel-in-progress: false
+jobs:
+  frames-and-motion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install pillow
+      - name: Validate 28 source frames, make contact sheet and camera motion samples
+        run: |
+          mkdir -p media/frames media/motion
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw, ImageFont
+          from pathlib import Path
+          import json
+          src=Path('videos/003-friendship/frames')
+          out=Path('media/frames')
+          canvas=Image.new('RGB',(4*180,7*340),'#202020')
+          draw=ImageDraw.Draw(canvas)
+          report=[]
+          for i in range(1,29):
+              p=src/f'{i:02d}.jpg'
+              with Image.open(p) as im:
+                  im.load()
+                  report.append({'frame':i,'source':str(p),'width':im.width,'height':im.height})
+                  thumb=ImageOps.contain(im.convert('RGB'),(176,312))
+                  x=((i-1)%4)*180;y=((i-1)//4)*340
+                  canvas.paste(thumb,(x+(180-thumb.width)//2,y))
+                  draw.text((x+8,y+316),f'{i:02d}',fill='white')
+          canvas.save(out/'storyboard-contact-sheet.jpg',quality=90)
+          (out/'frame-audit.json').write_text(json.dumps(report,indent=2))
+          PY
+          for frame in 03 09 19 26; do
+            for motion in in out pan; do
+              case "$motion" in
+                in) z="1.02+0.08*on/89"; x="iw/2-iw/zoom/2";;
+                out) z="1.10-0.08*on/89"; x="iw/2-iw/zoom/2";;
+                pan) z="1.10"; x="(iw-iw/zoom)*on/89";;
+              esac
+              ffmpeg -v error -y -filter_threads 2 -i "videos/003-friendship/frames/$frame.jpg" -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,zoompan=z='$z':x='$x':y='ih/2-ih/zoom/2':d=90:s=720x1280:fps=30,setsar=1" -frames:v 90 -an -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p "media/motion/$frame-$motion.mp4"
+              ffmpeg -v error -xerror -i "media/motion/$frame-$motion.mp4" -f null -
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca03-visual-motion-previews
+          path: media
+          retention-days: 7
+          if-no-files-found: error
+  music:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install numpy scipy
+      - name: Render original instrumental cue and two new procedural sketches
+        run: |
+          mkdir -p music
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          import numpy as np
+          from scipy.io import wavfile
+          from scipy.signal import fftconvolve
+          sys.path.insert(0,'automation/seneca02')
+          from score import accompaniment
+          sr=24000
+          def save(name,x):
+              x=np.asarray(x)
+              assert np.isfinite(x).all() and np.max(np.abs(x))>0
+              x=x/max(np.max(np.abs(x)),1e-6)*.7
+              wavfile.write('music/'+name+'.wav',sr,(x*32767).astype(np.int16))
+          save('original-instrumental-reference',accompaniment())
+          def compose(name,bpm,chords,seed,playful):
+              rng=np.random.default_rng(seed); beat=60/bpm;n=int(72*sr);mix=np.zeros((n,2))
+              def note(midi,start,length,level,pan,pluck):
+                  t=np.arange(int(length*sr))/sr;f=440*2**((midi-69)/12)
+                  env=(1-np.exp(-t*(55 if pluck else 3)))*np.minimum(1,(length-t)/(.3 if pluck else 1.2))
+                  if pluck: env*=np.exp(-t*2.8)
+                  sig=sum(np.sin(2*np.pi*f*k*t+.07*k)/k**1.8 for k in range(1,5))*env*level
+                  i=int(start*sr);m=min(len(sig),n-i)
+                  if m>0:mix[i:i+m]+=sig[:m,None]*np.array([np.sqrt((1-pan)/2),np.sqrt((1+pan)/2)])
+              for bar,start in enumerate(np.arange(0,72,4*beat)):
+                  ch=chords[bar%len(chords)]
+                  for j,k in enumerate(ch):note(k,start,4.7*beat,.06,[-.3,.1,.35][j%3],False)
+                  for j,k in enumerate([ch[0]+12,ch[2]+12,ch[1]+12,ch[2]+12] if playful else [ch[1]+12,ch[2]+12]):
+                      note(k,start+j*(beat if playful else 2*beat)+rng.uniform(0,.025),2*beat,.11,(-1)**j*.24,True)
+              ir=rng.normal(0,1,int(.9*sr))*np.exp(-np.arange(int(.9*sr))/sr*6)
+              ir=ir/np.linalg.norm(ir)
+              for c in (0,1):mix[:,c]+=.13*fftconvolve(mix[:,c],ir)[:n]
+              fade=np.minimum(1,np.arange(n)/(sr*1.3))*np.minimum(1,np.arange(n)[::-1]/(sr*2))
+              save(name,mix*fade[:,None])
+          compose('new-calm-sketch',64,[[50,57,62],[47,54,59],[43,50,55],[45,52,61]],101,False)
+          compose('new-playful-sketch',92,[[48,55,64],[45,52,60],[41,48,57],[43,50,59]],102,True)
+          PY
+          for f in music/*.wav; do ffmpeg -v error -y -i "$f" -af loudnorm=I=-20:TP=-2:LRA=9 -b:a 128k "${f%.wav}.mp3"; done
+          printf '%s\n' 'Drafts only. Existing chosen Suno Take 2 remains unchanged; review publication rights separately.' > music/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca03-music-audition
+          path: |
+            music/*.mp3
+            music/README.txt
+          retention-days: 7
+          if-no-files-found: error
+  image-model-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU image generation tools
+        run: |
+          python -m pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-cache-dir diffusers transformers accelerate safetensors pillow
+      - name: Generate an experimental Roman philosophy illustration
+        run: |
+          mkdir -p image-test
+          python - <<'PY'
+          import torch
+          from diffusers import StableDiffusionPipeline
+          from pathlib import Path
+          torch.set_num_threads(4)
+          model='stable-diffusion-v1-5/stable-diffusion-v1-5'
+          pipe=StableDiffusionPipeline.from_pretrained(model,torch_dtype=torch.float32,use_safetensors=True)
+          pipe=pipe.to('cpu')
+          pipe.enable_attention_slicing()
+          prompt='cinematic historical illustration, ancient Roman philosopher and a young friend with a leather satchel of parchment scrolls in a sunlit Roman courtyard, expressive faces, warm stone architecture, painterly realism, vertical composition'
+          with torch.inference_mode():
+              img=pipe(prompt,height=576,width=384,num_inference_steps=14,guidance_scale=7,generator=torch.Generator(device='cpu').manual_seed(103)).images[0]
+          img.save('image-test/roman-courtyard-test.png')
+          Path('image-test/README.txt').write_text('Experimental CPU generation, not approved character continuity or final artwork.\nModel: '+model+'\nLicense: CreativeML OpenRAIL-M\nPrompt: '+prompt)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca03-image-model-test
+          path: image-test
+          retention-days: 7
+          if-no-files-found: error
