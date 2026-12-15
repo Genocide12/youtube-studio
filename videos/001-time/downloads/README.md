@@ -1,5 +1,7 @@
 # Сенека · Письмо I · О времени
 
+[**Смотреть на YouTube**](https://www.youtube.com/watch?v=hgNCplJtP-Q)　·　[Название и описание выпуска](youtube.txt)
+
 [**Скачать выпуск · 1 мин 06 с**](https://github.com/Genocide12/youtube-studio/raw/refs/heads/stoicism-seneca/videos/001-time/downloads/seneca-01-final.mp4)　·　[**Скачать слайд-шоу**](https://github.com/Genocide12/youtube-studio/raw/refs/heads/stoicism-seneca/videos/001-time/downloads/slideshow.mp4)　·　[**Открыть галерею**](../frames/README.md)
 
 | Файл | Содержание |
