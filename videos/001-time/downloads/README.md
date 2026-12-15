@@ -1,10 +1,11 @@
 # Сенека · Письмо I · О времени
 
-[**Скачать ролик**](https://github.com/Genocide12/youtube-studio/raw/refs/heads/stoicism-seneca/videos/001-time/downloads/seneca-01.mp4)　·　[**Скачать слайд-шоу**](https://github.com/Genocide12/youtube-studio/raw/refs/heads/stoicism-seneca/videos/001-time/downloads/slideshow.mp4)　·　[**Открыть галерею**](../frames/README.md)
+[**Скачать ролик с новой озвучкой**](https://github.com/Genocide12/youtube-studio/raw/refs/heads/stoicism-seneca/videos/001-time/downloads/seneca-01-synth.mp4)　·　[**Скачать слайд-шоу**](https://github.com/Genocide12/youtube-studio/raw/refs/heads/stoicism-seneca/videos/001-time/downloads/slideshow.mp4)　·　[**Открыть галерею**](../frames/README.md)
 
 | Файл | Содержание |
 | --- | --- |
-| [seneca-01.mp4](seneca-01.mp4) | Первый выпуск с авторской озвучкой и музыкой, 72 с, 1080 × 1920 |
+| [seneca-01-synth.mp4](seneca-01-synth.mp4) | **Новая версия** с синтезированной озвучкой и музыкой, 58 с, 1080 × 1920 |
+| [seneca-01.mp4](seneca-01.mp4) | Первая версия с живой записью и музыкой, 72 с, 1080 × 1920 |
 | [slideshow.mp4](slideshow.mp4) | Слайд-шоу без звука и надписей, 60 с, 1080 × 1920 |
 | [frames-20.zip](frames-20.zip) | 20 изображений в JPG |
 | [gallery.html](../frames/gallery.html) | Галерея со свайпами. Скачай файл и открой в браузере |
