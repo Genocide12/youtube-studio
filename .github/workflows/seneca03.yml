@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [door, trust, pages]
+        part: [variants]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
