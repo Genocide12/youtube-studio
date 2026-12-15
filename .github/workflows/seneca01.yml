@@ -22,14 +22,15 @@ jobs:
       - name: Подготовить монтаж
         run: |
           sudo apt-get -qq update
-          sudo apt-get -qq install --no-install-recommends ffmpeg libsndfile1 fonts-dejavu-core
+          sudo apt-get -qq install --no-install-recommends ffmpeg libsndfile1 fonts-dejavu-core sox
           python -m pip install --quiet torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install --quiet qwen-tts==0.1.1 soundfile scipy pillow
+          python -m pip install --quiet qwen-tts==0.1.1 soundfile scipy pillow faster-whisper==1.2.1 "numpy<2.4"
       - name: Озвучить и собрать
         env:
           OMP_NUM_THREADS: '2'
           OPENBLAS_NUM_THREADS: '1'
           HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_DISABLE_XET: '1'
         run: python -u automation/seneca01/render.py
       - uses: actions/upload-artifact@v4
         with:
@@ -37,3 +38,28 @@ jobs:
           path: output/seneca-01-synth.mp4
           if-no-files-found: error
           retention-days: 30
+
+  save:
+    needs: film
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Seneca-01
+          path: staging
+      - name: Сохранить только MP4 в папке выпуска
+        run: |
+          set -eu
+          out=videos/001-time/downloads/seneca-01-synth.mp4
+          test -s staging/seneca-01-synth.mp4
+          cp staging/seneca-01-synth.mp4 "$out"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$out"
+          git diff --cached --quiet && exit 0
+          git commit -m 'Сенека · Выпуск 01 с синтезированной озвучкой' -- "$out"
+          git push origin HEAD:refs/heads/stoicism-seneca
