@@ -1,0 +1,79 @@
+name: Seneca III comedy voice previews
+on:
+  push:
+    branches: [stoicism-seneca]
+    paths: ['.github/workflows/seneca03-comedy-voice.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: ['01', '02']
+        language: [Russian, English]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: stoicism-seneca
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU speech tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libsndfile1
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts scipy numpy
+      - name: Render individual takes with original profile
+        env:
+          PROFILE: ${{ matrix.profile }}
+          LANGUAGE: ${{ matrix.language }}
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          profile=os.environ['PROFILE']
+          lang=os.environ['LANGUAGE']
+          ru=["Луцилий отправил Сене́ке письмо с другом.","И попросил этому другу ничего не рассказывать.","— Так это твой друг или очень дорогой почтальон?","Вечером Луцилий пришёл сам. С целой сумкой свитков.","— Что там? Государственная тайна?","— Хуже. Мои черновики.","Сенека советовал: подружи́вшись, доверяй, суди же до того, как подружился.","Выбирай близких обдуманно. Но не превращай отношения в допрос.","Подозрениями можно самому подтолкнуть человека к обману.","Верить всем подряд и не верить никому — две крайности.","Сенека заглянул в сумку. В ней десятки исписанных свитков.","— Ты когда-нибудь спишь?","— Когда чернила заканчиваются.","Суета — не деятельность. И бездействие — не покой.","Не зря природа создала день и ночь.","Живи так, чтобы не стыдиться своих поступков.","И с близкими говори так же открыто, как с самим собой.","— Ну что, прочитаешь?","— Конечно. Но чернила я от тебя спрячу.","А кому ты доверяешь даже свои ошибки?","В следующем выпуске — почему мы боимся смерти.","Подписывайся. Продолжим размышлять вместе."]
+          en=["Lucilius sent Seneca a letter with a friend.","And asked him not to tell that friend anything.","Is he your friend, or a very expensive postman?","That evening Lucilius arrived with a bag full of scrolls.","What's in there? State secrets?","Worse. My first drafts.","Seneca advised us to judge before becoming friends, but to trust once friendship is formed.","Choose people carefully. But don't turn friendship into an interrogation.","Suspicion itself can push someone towards betrayal.","Trusting everyone and trusting no one are two extremes.","Seneca peeked into the bag. Dozens of scribbled scrolls.","Do you ever sleep?","When I run out of ink.","Restlessness isn't activity. Inactivity isn't peace.","Nature gave us both day and night for a reason.","Live so you have no need to hide what you've done.","And speak with a close friend as freely as with yourself.","Well, will you read them?","Of course. But I'm hiding the ink.","Who do you trust with even your mistakes?","Next time: why we fear death.","Subscribe, and let's keep thinking together."]
+          lines=ru if lang=='Russian' else en
+          folder=Path('automation')/('seneca'+profile)
+          source=(folder/'record.py').read_text()
+          assert 'language=["Russian"]*len(texts)' in source
+          source=source.replace('language=["Russian"]*len(texts)',f'language=["{lang}"]*len(texts)')
+          script=folder/'record_03_comedy_preview.py'
+          script.write_text(source)
+          (folder/'takes').mkdir(exist_ok=True)
+          (folder/'takes'/'episode03_comedy_preview.txt').write_text('\n\n'.join(f'line{i:02d} {line}' for i,line in enumerate(lines,1)))
+          subprocess.run(['python',str(script),'episode03_comedy_preview'],check=True)
+          import numpy as np
+          from scipy.io import wavfile
+          rate=24000
+          tracks=[]
+          for i,line in enumerate(lines,1):
+              sr,x=wavfile.read(f'output/line{i:02d}.wav')
+              assert sr==rate and len(x)>rate*0.15, (i,sr,len(x))
+              tracks.append(x.astype(np.int16))
+              if i<len(lines):
+                  pause=.43 if i in [3,6,11,13,19,20] else .20
+                  tracks.append(np.zeros(round(rate*pause),dtype=np.int16))
+          wavfile.write('preview.wav',rate,np.concatenate(tracks))
+          name=f'seneca03-comedy-{profile}-{lang.lower()}.mp3'
+          subprocess.run(['ffmpeg','-v','error','-y','-i','preview.wav','-af','loudnorm=I=-16:TP=-1.5:LRA=7','-codec:a','libmp3lame','-b:a','128k',name],check=True)
+          Path('preview-script.txt').write_text('\n'.join(lines))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca03-comedy-${{ matrix.profile }}-${{ matrix.language }}
+          path: |
+            seneca03-comedy-*.mp3
+            preview-script.txt
+          retention-days: 7
+          if-no-files-found: error
