@@ -1,0 +1,140 @@
+name: Seneca III - four original voice previews
+on:
+  push:
+    branches: [stoicism-seneca]
+    paths:
+      - '.github/workflows/seneca03-voice-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seneca03-voice-review
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: ['01', '02']
+        lang: ['ru', 'en']
+    env:
+      PROFILE: ${{ matrix.profile }}
+      LANG_CODE: ${{ matrix.lang }}
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install original synthesis stack
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends ffmpeg libsndfile1 sox
+          python -m pip install --quiet torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet qwen-tts==0.1.1 soundfile scipy "numpy<2.4"
+      - name: Prepare review text and original voice profile
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os, re, json
+          lang = os.environ["LANG_CODE"]
+          folder = Path("automation") / ("seneca" + os.environ["PROFILE"])
+          document = Path("videos/003-friendship/voice-review/README.md").read_text()
+          section = document.split("## Русский\n",1)[1].split("## English\n",1)[0] if lang == "ru" else document.split("## English\n",1)[1].split("Источник:",1)[0]
+          lines = []
+          for line in section.splitlines():
+              line = line.strip()
+              if line:
+                  lines.extend(re.split(r'(?<=[.!?])\s+(?=[А-ЯЁA-Z])',line))
+          assert len(lines) >= 10
+          Path("review-lines.json").write_text(json.dumps(lines,ensure_ascii=False))
+          script = (folder / "record.py").read_text()
+          marker = 'language=["Russian"]*len(texts)'
+          assert script.count(marker) == 1
+          if lang == "en":
+              script = script.replace(marker,'language=["English"]*len(texts)')
+          (folder / "record-review.py").write_text(script)
+          (folder / "takes").mkdir(exist_ok=True)
+          (folder / "takes" / "review03.txt").write_text("\n\n".join("\n".join(f"line{j+1:02d} {lines[j]}" for j in range(i,min(i+2,len(lines)))) for i in range(0,len(lines),2))+"\n")
+          PY
+      - name: Generate with the original voice profile
+        run: python -u "automation/seneca${PROFILE}/record-review.py" review03
+      - name: Assemble and validate speech only
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          import numpy as np
+          from scipy.io import wavfile
+          lines = json.loads(Path("review-lines.json").read_text())
+          chunks, timeline = [], []
+          offset = 0
+          for i, text in enumerate(lines,1):
+              rate, audio = wavfile.read(Path("output") / f"line{i:02d}.wav")
+              assert rate == 24000 and audio.ndim == 1 and audio.dtype == np.int16
+              assert len(audio) > rate*.2 and np.max(np.abs(audio.astype(np.int32))) > 100
+              timeline.append({"text":text,"start":offset/rate,"end":(offset+len(audio))/rate})
+              chunks.append(audio)
+              offset += len(audio)
+              if i != len(lines):
+                  pause = np.zeros(round(rate*.22), np.int16)
+                  chunks.append(pause)
+                  offset += len(pause)
+          audio = np.concatenate(chunks)
+          assert 25 < len(audio)/rate < 150
+          out = Path("preview")
+          out.mkdir(exist_ok=True)
+          name = "profile-" + os.environ["PROFILE"] + "-" + os.environ["LANG_CODE"]
+          wavfile.write(out / (name+".wav"),rate,audio)
+          (out / (name+".json")).write_text(json.dumps(timeline,ensure_ascii=False,indent=2))
+          PY
+          name="profile-${PROFILE}-${LANG_CODE}"
+          ffmpeg -v error -xerror -i "preview/$name.wav" -codec:a libmp3lame -b:a 192k "preview/$name.mp3"
+          ffmpeg -v error -xerror -i "preview/$name.mp3" -f null -
+          ffprobe -v error -show_entries format=duration -of json "preview/$name.mp3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-profile-${{ matrix.profile }}-${{ matrix.lang }}
+          path: |
+            preview/*.mp3
+            preview/*.json
+          if-no-files-found: error
+          retention-days: 14
+  save:
+    needs: voice
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: stoicism-seneca
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voice-profile-*
+          merge-multiple: true
+          path: voice-results
+      - name: Save validated previews to the episode branch
+        run: |
+          set -euo pipefail
+          dest=videos/003-friendship/voice-review/original-profiles
+          mkdir -p "$dest"
+          for p in 01 02; do
+            for l in ru en; do
+              test -s "voice-results/profile-$p-$l.mp3"
+              test -s "voice-results/profile-$p-$l.json"
+              cp "voice-results/profile-$p-$l.mp3" "voice-results/profile-$p-$l.json" "$dest/"
+            done
+          done
+          git add -- "$dest"
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Save four original voice previews for Seneca III"
+          git push origin HEAD:stoicism-seneca
