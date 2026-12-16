@@ -1,0 +1,82 @@
+name: Seneca V - Original author voice (no publishing)
+on:
+  push:
+    branches: [stoicism-seneca-05-draft]
+    paths:
+      - '.github/workflows/seneca05-voice.yml'
+      - 'automation/seneca05/record.py'
+      - 'videos/005-moderation/voice.txt'
+      - 'videos/005-moderation/production/manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seneca05-voice-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate source and install original CPU voice stack
+        run: |
+          python -m py_compile automation/seneca05/record.py automation/seneca04/produce.py
+          test -s videos/001-time/downloads/seneca-01.mp4
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends ffmpeg libsndfile1
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts==0.1.1 scipy 'numpy<2.4' faster-whisper==1.2.1 'huggingface_hub<1.0' 'av<17'
+      - name: Record and evaluate episode V voice
+        run: python -u automation/seneca05/record.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca05-voice-${{ matrix.part }}
+          path: voice-part/
+          if-no-files-found: error
+          retention-days: 7
+  review:
+    needs: voice
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seneca05-voice-*
+          merge-multiple: true
+          path: voice-all
+      - name: Verify all dialogue takes and inventory visual assets
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("videos/005-moderation")
+          m=json.loads((root/"production/manifest.json").read_text())
+          p=Path("voice-all")
+          rows=sorted([row for f in p.glob("manifest-*.json") for row in json.loads(f.read_text())],key=lambda row:row["index"])
+          assert [r["index"] for r in rows]==list(range(len(m["lines"])))
+          assert all((p/f'g{i:02d}.wav').stat().st_size>1000 for i in range(len(rows)))
+          missing=[s["id"] for s in m["shots"] if not (root/s["file"]).is_file()]
+          flagged=[r["index"]+1 for r in rows if r["needs_listening"]]
+          report={"voice_candidates_ready":True,"lines":len(rows),"flagged_lines":flagged,"missing_shots":missing,"final_video_rendered":False,"youtube_published":False,"manual_voice_and_image_review_required":True}
+          (p/"review-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca05-voice-review
+          path: voice-all/
+          if-no-files-found: error
+          retention-days: 7
