@@ -1,0 +1,85 @@
+name: Seneca IV - same voice pronunciation repair
+on:
+  push:
+    branches: [stoicism-seneca-04-draft]
+    paths: ['.github/workflows/seneca04-diction-original.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rerecord:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        line: [0, 3, 8, 11, 15]
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      LINE: ${{ matrix.line }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install original speech model and verifier
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends ffmpeg libsndfile1
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts==0.1.1 scipy 'numpy<2.4' faster-whisper==1.2.1 'huggingface_hub<1.0' 'av<17'
+      - name: Record alternatives with original voice reference and check words
+        run: |
+          python - <<'PY'
+          import os, sys, json, re, subprocess, unicodedata, shutil
+          from pathlib import Path
+          from scipy.io import wavfile
+          import numpy as np
+          sys.path.insert(0,'automation/seneca04')
+          from produce import ROWS, wer, words, transcribe
+          from faster_whisper import WhisperModel
+          i=int(os.environ['LINE'])
+          t=ROWS[i][0]
+          variants=[
+              t.replace('Сенека','Сэнекa'.replace('a','а')).replace('Луцилий','Луцилий').replace('Луцилия','Луцилия'),
+              t.replace('Сенека','Сенэка').replace('Луцилий','Луцылий').replace('Луцилия','Луцылия'),
+              t.replace('Сенека','Сенека').replace('Луцилий','Луцилий').replace('Луцилия','Луцилия'),
+              t.replace('Сенека','Сэнека').replace('Луцилий','Луцилий').replace('Луцилия','Луцилия'),
+          ]
+          folder=Path('automation/seneca02')
+          src=(folder/'record.py').read_text()
+          src=src.replace('if right-left>43:', 'if right-left>1000000:')
+          src=src.replace('non_streaming_mode=False','non_streaming_mode=True')
+          src=src.replace('temperature=.74','temperature=.55').replace('subtalker_temperature=.78','subtalker_temperature=.65')
+          marker='        wavfile.write(out/(name+".wav"),rate,np.int16(x*32767))'
+          assert marker in src
+          src=src.replace(marker,marker+'\n        prompt=model.create_voice_clone_prompt(ref_audio=(x.astype(np.float32),rate),x_vector_only_mode=True)\n        emb=prompt[0].ref_spk_embedding.detach().float().reshape(1,-1).cpu()\n        ref=voice[0].ref_spk_embedding.detach().float().reshape(1,-1).cpu()\n        np.save(out/(name+".speaker.npy"),np.array([float(torch.nn.functional.cosine_similarity(emb,ref).item())]))')
+          compile(src,'record04_diction.py','exec')
+          runner=folder/'record04_diction.py';runner.write_text(src)
+          (folder/'takes'/'episode04_diction.txt').write_text('\n\n'.join(f'g{i:02d}v{k} {v}' for k,v in enumerate(variants)),encoding='utf-8')
+          subprocess.run([sys.executable,str(runner),'episode04_diction'],check=True)
+          model=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=2)
+          out=Path('diction-review');out.mkdir()
+          reports=[]
+          for k,v in enumerate(variants):
+              p=Path('output')/f'g{i:02d}v{k}.wav'
+              sr,x=wavfile.read(p)
+              transcript,stamps=transcribe(model,p)
+              similarity=float(np.load(p.with_suffix('.speaker.npy'))[0])
+              error=wer(t,transcript)
+              # ASR exact spelling and speaker similarity are gates, not listening proof.
+              ok=error==0 and similarity>=.95 and .4<len(x)/sr<max(4,len(t)/8)
+              reports.append(dict(variant=k,text=v,transcript=transcript,wer=error,similarity=similarity,duration=len(x)/sr,words=stamps,candidate=ok))
+              shutil.copy2(p,out/p.name)
+          (out/f'g{i:02d}-report.json').write_text(json.dumps(dict(line=i,target=t,requires_human_listening=True,takes=reports),ensure_ascii=False,indent=2))
+          print(reports)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca04-diction-original-${{ matrix.line }}
+          path: diction-review/
+          if-no-files-found: error
+          retention-days: 7
