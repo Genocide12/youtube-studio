@@ -1,0 +1,45 @@
+name: Seneca IV - final approved pictures (no publishing)
+on:
+  push:
+    branches: [stoicism-seneca-04-draft]
+    paths:
+      - 'videos/004-mortality/production-final/approved-sha256.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: seneca04-final
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: stoicism-seneca-04-draft
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install montage tools
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends ffmpeg fonts-dejavu-core
+          pip install Pillow==11.3.0
+      - name: Validate approved pictures and render
+        run: |
+          python -m py_compile automation/seneca04/render_final.py
+          python automation/seneca04/render_final.py
+      - name: Save private editorial review to draft branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/004-mortality/downloads/Seneca-IV-RU-final.mp4 videos/004-mortality/downloads/final-render-report.json
+          git commit -m "Save final episode IV approved montage"
+          git push origin HEAD:stoicism-seneca-04-draft
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Seneca-IV-RU-final
+          path: videos/004-mortality/downloads/Seneca-IV-RU-final.mp4
+          if-no-files-found: error
+          retention-days: 7
