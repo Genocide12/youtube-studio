@@ -1,0 +1,99 @@
+name: Seneca V — Whole-phrase voice repair
+on:
+  push:
+    branches: [stoicism-seneca-05-draft]
+    paths: ['.github/workflows/seneca05-whole-phrase.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        line: [4, 9]
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      LINE: ${{ matrix.line }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install original voice stack
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends ffmpeg libsndfile1
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts==0.1.1 scipy 'numpy<2.4' faster-whisper==1.2.1 'huggingface_hub<1.0' 'av<17'
+      - name: Record complete sentences using original reference
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess, sys
+          from pathlib import Path
+          import numpy as np
+          from scipy.io import wavfile
+          from faster_whisper import WhisperModel
+
+          i = int(os.environ["LINE"])
+          base = Path("automation/seneca02")
+          manifest = json.loads(Path("videos/005-moderation/production/manifest.json").read_text())
+          expected = manifest["lines"][i]["text"]
+          # Spell phonetic variants only in TTS input, not in final captions.
+          variants = [
+              expected.replace("Сенека", "Сэнека").replace("Луцилия", "Луци́лия"),
+              expected.replace("Сенека", "Се́нека").replace("Луцилия", "Луцили́я"),
+              expected.replace("Сенека", "Сэ́нека").replace("Луцилия", "Луцилия"),
+              expected.replace("Сенека", "Сенека").replace("Луцилия", "Лу-ци-ли-я"),
+          ]
+          src = (base/"record.py").read_text()
+          src = src.replace("if right-left>43:", "if right-left>1000000:")
+          src = src.replace("non_streaming_mode=False", "non_streaming_mode=True")
+          src = src.replace("max(75, int(max(map(len,texts))*1.55+35))", "max(120, int(max(map(len,texts))*2.3+70))")
+          src = src.replace("temperature=.74", "temperature=.62").replace("subtalker_temperature=.78", "subtalker_temperature=.70")
+          marker = '        wavfile.write(out/(name+".wav"),rate,np.int16(x*32767))'
+          assert marker in src
+          src = src.replace(marker, marker + '''
+                  with torch.inference_mode():
+                      prompt=model.create_voice_clone_prompt(ref_audio=(x.astype(np.float32),rate),x_vector_only_mode=True)
+                      emb=prompt[0].ref_spk_embedding.detach().float().reshape(1,-1).cpu()
+                      ref=voice[0].ref_spk_embedding.detach().float().reshape(1,-1).cpu()
+                      sim=float(torch.nn.functional.cosine_similarity(emb,ref).item())
+                  np.save(out/(name+".similarity.npy"),np.array(sim))
+          ''')
+          runner=base/"record05_whole.py"
+          runner.write_text(src)
+          compile(src,str(runner),"exec")
+          (base/"takes"/"episode05_whole.txt").write_text("\n\n".join(f"g{i:02d}v{k} {t}" for k,t in enumerate(variants)),encoding="utf-8")
+          subprocess.run([sys.executable,str(runner),"episode05_whole"],check=True)
+          asr=WhisperModel("small",device="cpu",compute_type="int8",cpu_threads=2)
+          out=Path("whole-phrase");out.mkdir()
+          import shutil
+          results=[]
+          for k,t in enumerate(variants):
+              p=Path("output")/f"g{i:02d}v{k}.wav"
+              sr,a=wavfile.read(p)
+              assert sr==24000 and len(a)>sr
+              seg,_=asr.transcribe(str(p),language="ru",beam_size=5,condition_on_previous_text=False,temperature=0,word_timestamps=True)
+              seg=list(seg)
+              transcript=" ".join(x.text.strip() for x in seg)
+              norm=lambda s:re.findall(r"[а-я]+",s.lower().replace("ё","е"))
+              similarity=float(np.load(p.with_suffix(".similarity.npy")))
+              names_ok="сенека" in norm(transcript) and (i!=4 or "луцилия" in norm(transcript))
+              exact=norm(expected)==norm(transcript)
+              results.append(dict(take=k,input=t,transcript=transcript,duration=len(a)/sr,similarity=similarity,names_recognized=names_ok,exact_text=exact,words=[dict(word=w.word,start=w.start,end=w.end) for x in seg for w in (x.words or [])]))
+              shutil.copy2(p,out/p.name)
+          (out/"report.json").write_text(json.dumps(dict(line=i,expected=expected,reference="original profile 02",requires_listening=True,takes=results),ensure_ascii=False,indent=2))
+          print(json.dumps(results,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca05-whole-line-${{ matrix.line }}
+          path: whole-phrase/
+          if-no-files-found: error
+          retention-days: 7
