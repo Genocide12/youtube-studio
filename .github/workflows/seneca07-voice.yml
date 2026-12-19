@@ -1,0 +1,81 @@
+name: Seneca VII - whole voice and diction
+on:
+  push:
+    branches: [stoicism-seneca-07-draft]
+    paths:
+      - '.github/workflows/seneca07-voice.yml'
+      - 'automation/seneca07/record.py'
+      - 'videos/007-crowd/production/manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seneca07-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4]
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate manifest and install original CPU voice stack
+        run: |
+          python -m py_compile automation/seneca07/record.py
+          test -s videos/001-time/downloads/seneca-01.mp4
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends ffmpeg libsndfile1
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts==0.1.1 scipy 'numpy<2.4' faster-whisper==1.2.1 'huggingface_hub<1.0' 'av<17'
+      - name: Generate full sentences and evaluate transcript and speaker
+        run: python -u automation/seneca07/record.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca07-part-${{ matrix.part }}
+          path: voice-part/
+          if-no-files-found: error
+          retention-days: 7
+  review:
+    needs: record
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seneca07-part-*
+          merge-multiple: true
+          path: voice-all
+      - name: Verify all takes and report unresolved checks
+        run: |
+          python - <<'PY'
+          import json, wave
+          from pathlib import Path
+          p=Path("voice-all")
+          m=json.loads(Path("videos/007-crowd/production/manifest.json").read_text())
+          rows=sorted([row for f in p.glob("manifest-*.json") for row in json.loads(f.read_text())],key=lambda row:row["index"])
+          assert [r["index"] for r in rows]==list(range(len(m["lines"])))
+          for i,r in enumerate(rows):
+              assert r["text"]==m["lines"][i]["text"]
+              with wave.open(str(p/f"g{i:02d}.wav")) as w:
+                  assert w.getframerate()==24000 and w.getnframes()>0
+          report={"lines":len(rows),"candidate_count":len(list((p/"candidates").glob("*.wav"))),"flagged_lines":[r["index"] for r in rows if not r["automated_check_passed"]],"manual_listening_required":True,"minimum_shot_frames":90,"video_rendered":False,"published":False}
+          (p/"review-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(report)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seneca07-voice-review
+          path: voice-all/
+          if-no-files-found: error
+          retention-days: 7
