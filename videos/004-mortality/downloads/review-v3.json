@@ -1,0 +1,335 @@
+{
+  "profile": "02",
+  "language": "ru",
+  "duration": 101.4,
+  "frames": 3042,
+  "new_picture_count": 28,
+  "source_timeline": [
+    {
+      "source": "videos/004-mortality/frames-v3/01-title.jpg",
+      "start_frame": 0,
+      "end_frame": 45,
+      "text": "Титр"
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/02-01-dialogue.jpg",
+      "start_frame": 45,
+      "end_frame": 95,
+      "text": "Луцилий, ты опять думаешь о будущем?"
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/03-a5.jpg",
+      "start_frame": 95,
+      "end_frame": 145,
+      "text": "Луцилий, ты опять думаешь о будущем?"
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/04-02-lucilius-worry.jpg",
+      "start_frame": 145,
+      "end_frame": 233,
+      "text": "Да. А вдруг что-нибудь случится?"
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/05-b5.jpg",
+      "start_frame": 233,
+      "end_frame": 310,
+      "text": "А настоящее ты когда собираешься жить?"
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/06-03-seneca-writing.jpg",
+      "start_frame": 310,
+      "end_frame": 503,
+      "text": "В четвёртом письме Сенека просит Луцилия не останавливаться на пути к спокойствию души."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/07-a2.jpg",
+      "start_frame": 503,
+      "end_frame": 605,
+      "text": "Он напоминает, как тот впервые надел взрослую тогу. Мы взрослеем, а детские страхи остаются."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/08-b2.jpg",
+      "start_frame": 605,
+      "end_frame": 707,
+      "text": "Он напоминает, как тот впервые надел взрослую тогу. Мы взрослеем, а детские страхи остаются."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/09-a1.jpg",
+      "start_frame": 707,
+      "end_frame": 788,
+      "text": "Мы боимся не только реальных опасностей, но и того, что сами себе вообразили."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/10-c1.jpg",
+      "start_frame": 788,
+      "end_frame": 870,
+      "text": "Мы боимся не только реальных опасностей, но и того, что сами себе вообразили."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/11-a3.jpg",
+      "start_frame": 870,
+      "end_frame": 948,
+      "text": "Страх перед последним часом может лишить нас покоя во все остальные часы."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/12-b3.jpg",
+      "start_frame": 948,
+      "end_frame": 1026,
+      "text": "Страх перед последним часом может лишить нас покоя во все остальные часы."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/13-10-seneca-close.jpg",
+      "start_frame": 1026,
+      "end_frame": 1161,
+      "text": "Сделай же свою жизнь приятной, оставив всякую тревогу о ней."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/14-05-calm-sea.jpg",
+      "start_frame": 1161,
+      "end_frame": 1280,
+      "text": "Сенека сравнивает судьбу с морем. Сейчас оно спокойно, а в следующий миг может начаться буря."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/15-06-storm.jpg",
+      "start_frame": 1280,
+      "end_frame": 1399,
+      "text": "Сенека сравнивает судьбу с морем. Сейчас оно спокойно, а в следующий миг может начаться буря."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/16-09-wealth.jpg",
+      "start_frame": 1399,
+      "end_frame": 1479,
+      "text": "Ни деньги, ни высокое положение не защищают от всех неожиданностей."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/17-a4.jpg",
+      "start_frame": 1479,
+      "end_frame": 1560,
+      "text": "Ни деньги, ни высокое положение не защищают от всех неожиданностей."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/18-b4.jpg",
+      "start_frame": 1560,
+      "end_frame": 1641,
+      "text": "Цени то, что у тебя есть, но не позволяй страху потерять это отравлять настоящее."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/19-04-walk.jpg",
+      "start_frame": 1641,
+      "end_frame": 1723,
+      "text": "Цени то, что у тебя есть, но не позволяй страху потерять это отравлять настоящее."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/20-c5.jpg",
+      "start_frame": 1723,
+      "end_frame": 2092,
+      "text": "В конце письма Сенека вспоминает мысль Эпикура: простая жизнь тоже может быть богатой."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/21-07-simple-meal.jpg",
+      "start_frame": 2092,
+      "end_frame": 2173,
+      "text": "Природе нужно немного. Не испытывать голода, жажды и холода."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/22-a6.jpg",
+      "start_frame": 2173,
+      "end_frame": 2254,
+      "text": "Природе нужно немного. Не испытывать голода, жажды и холода."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/23-c4.jpg",
+      "start_frame": 2254,
+      "end_frame": 2401,
+      "text": "Но сколько сил мы тратим на то, без чего вполне могли бы обойтись?"
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/24-c3.jpg",
+      "start_frame": 2401,
+      "end_frame": 2493,
+      "text": "Не откладывай жизнь на тот день, когда у тебя будет всё. Живи сегодня."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/25-08-friends-seaside.jpg",
+      "start_frame": 2493,
+      "end_frame": 2585,
+      "text": "Не откладывай жизнь на тот день, когда у тебя будет всё. Живи сегодня."
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/26-b1.jpg",
+      "start_frame": 2585,
+      "end_frame": 2690,
+      "text": "Ну что, Луцилий, завтра начнём жить?"
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/27-b6.jpg",
+      "start_frame": 2690,
+      "end_frame": 2759,
+      "text": "Нет, давай сегодня!"
+    },
+    {
+      "source": "videos/004-mortality/frames-v3/28-c6.jpg",
+      "start_frame": 2759,
+      "end_frame": 2923,
+      "text": "Вечную жизнь не обещаем. Но ещё одно мудрое письмо — вполне."
+    }
+  ],
+  "outro": {
+    "start_frame": 2923,
+    "end_frame": 3042,
+    "source": "videos/002-reading/downloads/seneca-02-final.mp4",
+    "source_start": 50.3,
+    "text": "Лайк за жизнь! И подписывайся на канал.",
+    "original_animation": true
+  },
+  "voice_needs_listening": [
+    10,
+    0,
+    4,
+    8,
+    12,
+    3,
+    11,
+    15
+  ],
+  "notes": "New IV stills; original review audio kept without recoding; original CTA; episode I ASS style; no YouTube publish.",
+  "technical": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 1080,
+        "height": 1920,
+        "coded_width": 1080,
+        "coded_height": 1920,
+        "has_b_frames": 2,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "9:16",
+        "pix_fmt": "yuvj420p",
+        "level": 40,
+        "color_range": "pc",
+        "color_space": "bt470bg",
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 1,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "time_base": "1/15360",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 1557504,
+        "duration": "101.400000",
+        "bit_rate": "1954989",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "3042",
+        "extradata_size": 50,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc62.11.100 libx264"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 4867200,
+        "duration": "101.400000",
+        "bit_rate": "192669",
+        "nb_frames": "4755",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      }
+    ],
+    "format": {
+      "filename": "videos/004-mortality/downloads/Seneca-IV-RU-v3.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "101.400000",
+      "size": "27335175",
+      "bit_rate": "2156621",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf62.3.100"
+      }
+    }
+  }
+}

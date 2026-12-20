@@ -1,0 +1,438 @@
+{
+  "status": "WAITING_FOR_NEW_VISUALLY_APPROVED_IMAGES",
+  "version": "final",
+  "reference_branch": "stoicism-seneca-04-draft",
+  "reference_paths": [
+    "videos/001-time/frames/thumbs/05-seneca.jpg",
+    "videos/001-time/frames/thumbs/08-lucilius.jpg",
+    "videos/001-time/frames/thumbs/19-friends.jpg"
+  ],
+  "continuity": {
+    "seneca": "Same face as original episode I and III references: mature Mediterranean man, receding dark-gray curly hair, short graying beard, cream linen tunic, warm sand/ochre drape. No red cloak, brooch, statue or age drift.",
+    "lucilius": "Same clean-shaven dark curly-haired younger Mediterranean man as episodes I and III, gray-blue linen tunic, brown leather belt. No replacement actor or costume change.",
+    "location": "Single Roman seaside villa terrace, cream stone columns, pink bougainvillea, olive foliage, blue Mediterranean water and umbrella pines, same wooden table and props, clear warm daylight, consistent spatial arrangement.",
+    "axis": "Seneca screen left; Lucilius screen right. Reverse closeups respect the 180-degree line. Both seated until shots near the ending; stand together beside the same column.",
+    "render": "Individual original 9:16 images; no contact-sheet crops, no embedded text, no duplicate shot, no old narrative image, no changed location or face. 1080x1920, 30 fps. Do not generate a video until each image has been individually compared against reference faces and wardrobe."
+  },
+  "title": {
+    "text": "СЕНЕКА\nПисьмо IV к Луцилию\nО страхе смерти",
+    "font": "DejaVu Serif Bold",
+    "overlay": true
+  },
+  "subtitle_source": "videos/004-mortality/downloads/Seneca-IV-RU-style.ass",
+  "audio_source": "videos/004-mortality/downloads/Seneca-IV-RU-v3.mp4 (reuse audio only; verify pronunciation Сенека and Луцилий before release)",
+  "fps": 30,
+  "total_frames": 3042,
+  "shots": [
+    {
+      "id": "01",
+      "start_frame": 0,
+      "end_frame": 45,
+      "subtitle": "Титр",
+      "visual": "Титульный кадр: общий план той же террасы; Сенека и Луцилий сидят за столом; чистая область для программного титра.",
+      "file": "frames-final/01.jpg"
+    },
+    {
+      "id": "02",
+      "start_frame": 45,
+      "end_frame": 95,
+      "subtitle": "Луцилий, ты опять думаешь о будущем?",
+      "visual": "Средний двухплан: Сенека слева спокойно начинает вопрос, Луцилий справа погружён в мысли.",
+      "file": "frames-final/02.jpg"
+    },
+    {
+      "id": "03",
+      "start_frame": 95,
+      "end_frame": 145,
+      "subtitle": "Луцилий, ты опять думаешь о будущем?",
+      "visual": "Крупный план Сенеки с той же стороны оси, обращён к Луцилию, мягкая улыбка.",
+      "file": "frames-final/03.jpg"
+    },
+    {
+      "id": "04",
+      "start_frame": 145,
+      "end_frame": 233,
+      "subtitle": "Да. А вдруг что-нибудь случится?",
+      "visual": "Ответ Луцилия: крупный план, беспокойство в глазах, руки раскрыты над столом.",
+      "file": "frames-final/04.jpg"
+    },
+    {
+      "id": "05",
+      "start_frame": 233,
+      "end_frame": 310,
+      "subtitle": "А настоящее ты когда собираешься жить?",
+      "visual": "Ответ Сенеки: спокойный открытый жест ладонью в сторону стола и настоящего момента.",
+      "file": "frames-final/05.jpg"
+    },
+    {
+      "id": "06",
+      "start_frame": 310,
+      "end_frame": 358,
+      "subtitle": "В четвёртом письме Сенека просит Луцилия не останавливаться на пути к спокойствию души.",
+      "visual": "Крупный план чистого папируса и тростникового пера на исходном деревянном столе.",
+      "file": "frames-final/06.jpg"
+    },
+    {
+      "id": "07",
+      "start_frame": 358,
+      "end_frame": 406,
+      "subtitle": "В четвёртом письме Сенека просит Луцилия не останавливаться на пути к спокойствию души.",
+      "visual": "Рука Сенеки разворачивает тот же папирус.",
+      "file": "frames-final/07.jpg"
+    },
+    {
+      "id": "08",
+      "start_frame": 406,
+      "end_frame": 454,
+      "subtitle": "В четвёртом письме Сенека просит Луцилия не останавливаться на пути к спокойствию души.",
+      "visual": "Через плечо Луцилия: Сенека показывает письмо и продолжает объяснение.",
+      "file": "frames-final/08.jpg"
+    },
+    {
+      "id": "09",
+      "start_frame": 454,
+      "end_frame": 503,
+      "subtitle": "В четвёртом письме Сенека просит Луцилия не останавливаться на пути к спокойствию души.",
+      "visual": "Через плечо Луцилия: Сенека показывает письмо и продолжает объяснение.",
+      "file": "frames-final/09.jpg"
+    },
+    {
+      "id": "10",
+      "start_frame": 503,
+      "end_frame": 554,
+      "subtitle": "Он напоминает, как тот впервые надел взрослую тогу. Мы взрослеем, а детские страхи остаются.",
+      "visual": "Белая взрослая тога и простые сандалии на скамье у террасы, рядом детская деревянная игрушка.",
+      "file": "frames-final/10.jpg"
+    },
+    {
+      "id": "11",
+      "start_frame": 554,
+      "end_frame": 605,
+      "subtitle": "Он напоминает, как тот впервые надел взрослую тогу. Мы взрослеем, а детские страхи остаются.",
+      "visual": "Луцилий касается пояса своей неизменной серо-голубой туники.",
+      "file": "frames-final/11.jpg"
+    },
+    {
+      "id": "12",
+      "start_frame": 605,
+      "end_frame": 656,
+      "subtitle": "Он напоминает, как тот впервые надел взрослую тогу. Мы взрослеем, а детские страхи остаются.",
+      "visual": "Детская деревянная игрушка на каменной скамье в саду той же виллы.",
+      "file": "frames-final/12.jpg"
+    },
+    {
+      "id": "13",
+      "start_frame": 656,
+      "end_frame": 707,
+      "subtitle": "Он напоминает, как тот впервые надел взрослую тогу. Мы взрослеем, а детские страхи остаются.",
+      "visual": "Луцилий задумчиво слушает Сенеку.",
+      "file": "frames-final/13.jpg"
+    },
+    {
+      "id": "14",
+      "start_frame": 707,
+      "end_frame": 788,
+      "subtitle": "Мы боимся не только реальных опасностей, но и того, что сами себе вообразили.",
+      "visual": "Луцилий напряжённо сжимает пальцы на столе, взгляд уходит вдаль.",
+      "file": "frames-final/14.jpg"
+    },
+    {
+      "id": "15",
+      "start_frame": 788,
+      "end_frame": 870,
+      "subtitle": "Мы боимся не только реальных опасностей, но и того, что сами себе вообразили.",
+      "visual": "Сенека мягко касается предплечья Луцилия; контраст между реальной безопасностью и воображаемой тревогой.",
+      "file": "frames-final/15.jpg"
+    },
+    {
+      "id": "16",
+      "start_frame": 870,
+      "end_frame": 948,
+      "subtitle": "Страх перед последним часом может лишить нас покоя во все остальные часы.",
+      "visual": "Вид на солнечные часы на краю той же террасы; стол и рукав Сенеки в переднем плане.",
+      "file": "frames-final/16.jpg"
+    },
+    {
+      "id": "17",
+      "start_frame": 948,
+      "end_frame": 1026,
+      "subtitle": "Страх перед последним часом может лишить нас покоя во все остальные часы.",
+      "visual": "Профиль Луцилия, который осознаёт, как тревога отнимает спокойное время.",
+      "file": "frames-final/17.jpg"
+    },
+    {
+      "id": "18",
+      "start_frame": 1026,
+      "end_frame": 1093,
+      "subtitle": "Сделай же свою жизнь приятной, оставив всякую тревогу о ней.",
+      "visual": "Сенека открытой ладонью предлагает оставить тревогу.",
+      "file": "frames-final/18.jpg"
+    },
+    {
+      "id": "19",
+      "start_frame": 1093,
+      "end_frame": 1161,
+      "subtitle": "Сделай же свою жизнь приятной, оставив всякую тревогу о ней.",
+      "visual": "Солнечные листья и розовая бугенвиллия, мирный вид с той же террасы.",
+      "file": "frames-final/19.jpg"
+    },
+    {
+      "id": "20",
+      "start_frame": 1161,
+      "end_frame": 1220,
+      "subtitle": "Сенека сравнивает судьбу с морем. Сейчас оно спокойно, а в следующий миг может начаться буря.",
+      "visual": "Спокойное голубое море с той же террасы.",
+      "file": "frames-final/20.jpg"
+    },
+    {
+      "id": "21",
+      "start_frame": 1220,
+      "end_frame": 1280,
+      "subtitle": "Сенека сравнивает судьбу с морем. Сейчас оно спокойно, а в следующий миг может начаться буря.",
+      "visual": "Деревянное римское судно на спокойной воде у того же берега.",
+      "file": "frames-final/21.jpg"
+    },
+    {
+      "id": "22",
+      "start_frame": 1280,
+      "end_frame": 1339,
+      "subtitle": "Сенека сравнивает судьбу с морем. Сейчас оно спокойно, а в следующий миг может начаться буря.",
+      "visual": "Над тем же морем появляются тёмные облака, тот же берег и судно.",
+      "file": "frames-final/22.jpg"
+    },
+    {
+      "id": "23",
+      "start_frame": 1339,
+      "end_frame": 1399,
+      "subtitle": "Сенека сравнивает судьбу с морем. Сейчас оно спокойно, а в следующий миг может начаться буря.",
+      "visual": "То же судно на волнах в приближающейся буре; визуальная метафора, не новая локация.",
+      "file": "frames-final/23.jpg"
+    },
+    {
+      "id": "24",
+      "start_frame": 1399,
+      "end_frame": 1479,
+      "subtitle": "Ни деньги, ни высокое положение не защищают от всех неожиданностей.",
+      "visual": "Деталь стола: несколько римских монет возле свитка; рука Луцилия рядом.",
+      "file": "frames-final/24.jpg"
+    },
+    {
+      "id": "25",
+      "start_frame": 1479,
+      "end_frame": 1560,
+      "subtitle": "Ни деньги, ни высокое положение не защищают от всех неожиданностей.",
+      "visual": "Сенека спокойно отодвигает монеты и возвращает внимание собеседника к настоящему.",
+      "file": "frames-final/25.jpg"
+    },
+    {
+      "id": "26",
+      "start_frame": 1560,
+      "end_frame": 1641,
+      "subtitle": "Цени то, что у тебя есть, но не позволяй страху потерять это отравлять настоящее.",
+      "visual": "Луцилий кладёт монеты на стол и смотрит на друга, благодарный, более расслабленный.",
+      "file": "frames-final/26.jpg"
+    },
+    {
+      "id": "27",
+      "start_frame": 1641,
+      "end_frame": 1723,
+      "subtitle": "Цени то, что у тебя есть, но не позволяй страху потерять это отравлять настоящее.",
+      "visual": "Двухплан через листья оливы: оба наслаждаются морским воздухом, не покидая своих мест.",
+      "file": "frames-final/27.jpg"
+    },
+    {
+      "id": "28",
+      "start_frame": 1723,
+      "end_frame": 1769,
+      "subtitle": "В конце письма Сенека вспоминает мысль Эпикура: простая жизнь тоже может быть богатой.",
+      "visual": "Сенека берёт другой папирус с деревянного стола.",
+      "file": "frames-final/28.jpg"
+    },
+    {
+      "id": "29",
+      "start_frame": 1769,
+      "end_frame": 1815,
+      "subtitle": "В конце письма Сенека вспоминает мысль Эпикура: простая жизнь тоже может быть богатой.",
+      "visual": "Крупный план раскрытого папируса и тростникового пера.",
+      "file": "frames-final/29.jpg"
+    },
+    {
+      "id": "30",
+      "start_frame": 1815,
+      "end_frame": 1861,
+      "subtitle": "В конце письма Сенека вспоминает мысль Эпикура: простая жизнь тоже может быть богатой.",
+      "visual": "Сенека доброжелательно объясняет мысль Эпикура.",
+      "file": "frames-final/30.jpg"
+    },
+    {
+      "id": "31",
+      "start_frame": 1861,
+      "end_frame": 1907,
+      "subtitle": "В конце письма Сенека вспоминает мысль Эпикура: простая жизнь тоже может быть богатой.",
+      "visual": "Луцилий внимательно слушает.",
+      "file": "frames-final/31.jpg"
+    },
+    {
+      "id": "32",
+      "start_frame": 1907,
+      "end_frame": 1953,
+      "subtitle": "В конце письма Сенека вспоминает мысль Эпикура: простая жизнь тоже может быть богатой.",
+      "visual": "Простой хлеб и оливки на деревянном столе.",
+      "file": "frames-final/32.jpg"
+    },
+    {
+      "id": "33",
+      "start_frame": 1953,
+      "end_frame": 1999,
+      "subtitle": "В конце письма Сенека вспоминает мысль Эпикура: простая жизнь тоже может быть богатой.",
+      "visual": "Глиняный кувшин и простая чашка на том же столе.",
+      "file": "frames-final/33.jpg"
+    },
+    {
+      "id": "34",
+      "start_frame": 1999,
+      "end_frame": 2045,
+      "subtitle": "В конце письма Сенека вспоминает мысль Эпикура: простая жизнь тоже может быть богатой.",
+      "visual": "Луцилий смотрит на простую трапезу.",
+      "file": "frames-final/34.jpg"
+    },
+    {
+      "id": "35",
+      "start_frame": 2045,
+      "end_frame": 2092,
+      "subtitle": "В конце письма Сенека вспоминает мысль Эпикура: простая жизнь тоже может быть богатой.",
+      "visual": "Луцилий улыбается, расслабив плечи.",
+      "file": "frames-final/35.jpg"
+    },
+    {
+      "id": "36",
+      "start_frame": 2092,
+      "end_frame": 2173,
+      "subtitle": "Природе нужно немного. Не испытывать голода, жажды и холода.",
+      "visual": "Луцилий отламывает кусок хлеба над глиняной тарелкой.",
+      "file": "frames-final/36.jpg"
+    },
+    {
+      "id": "37",
+      "start_frame": 2173,
+      "end_frame": 2254,
+      "subtitle": "Природе нужно немного. Не испытывать голода, жажды и холода.",
+      "visual": "Сенека наливает воду из того же кувшина; бежевый рукав, тёплое солнце.",
+      "file": "frames-final/37.jpg"
+    },
+    {
+      "id": "38",
+      "start_frame": 2254,
+      "end_frame": 2327,
+      "subtitle": "Но сколько сил мы тратим на то, без чего вполне могли бы обойтись?",
+      "visual": "Луцилий рассматривает оставленные в стороне монеты, затем кладёт ладонь на стол.",
+      "file": "frames-final/38.jpg"
+    },
+    {
+      "id": "39",
+      "start_frame": 2327,
+      "end_frame": 2401,
+      "subtitle": "Но сколько сил мы тратим на то, без чего вполне могли бы обойтись?",
+      "visual": "Сенека с лёгким юмором поднимает кусок хлеба вместо монет, Луцилий улыбается.",
+      "file": "frames-final/39.jpg"
+    },
+    {
+      "id": "40",
+      "start_frame": 2401,
+      "end_frame": 2447,
+      "subtitle": "Не откладывай жизнь на тот день, когда у тебя будет всё. Живи сегодня.",
+      "visual": "Луцилий откладывает папирус.",
+      "file": "frames-final/40.jpg"
+    },
+    {
+      "id": "41",
+      "start_frame": 2447,
+      "end_frame": 2493,
+      "subtitle": "Не откладывай жизнь на тот день, когда у тебя будет всё. Живи сегодня.",
+      "visual": "Луцилий поворачивается к Сенеке с улыбкой.",
+      "file": "frames-final/41.jpg"
+    },
+    {
+      "id": "42",
+      "start_frame": 2493,
+      "end_frame": 2539,
+      "subtitle": "Не откладывай жизнь на тот день, когда у тебя будет всё. Живи сегодня.",
+      "visual": "Оба встают из-за того же стола.",
+      "file": "frames-final/42.jpg"
+    },
+    {
+      "id": "43",
+      "start_frame": 2539,
+      "end_frame": 2585,
+      "subtitle": "Не откладывай жизнь на тот день, когда у тебя будет всё. Живи сегодня.",
+      "visual": "Оба идут к ближайшей колонне, Сенека слева, Луцилий справа.",
+      "file": "frames-final/43.jpg"
+    },
+    {
+      "id": "44",
+      "start_frame": 2585,
+      "end_frame": 2637,
+      "subtitle": "Ну что, Луцилий, завтра начнём жить?",
+      "visual": "Сенека с хитрой улыбкой задаёт вопрос.",
+      "file": "frames-final/44.jpg"
+    },
+    {
+      "id": "45",
+      "start_frame": 2637,
+      "end_frame": 2690,
+      "subtitle": "Ну что, Луцилий, завтра начнём жить?",
+      "visual": "Луцилий готов ответить, вид через плечо Сенеки.",
+      "file": "frames-final/45.jpg"
+    },
+    {
+      "id": "46",
+      "start_frame": 2690,
+      "end_frame": 2759,
+      "subtitle": "Нет, давай сегодня!",
+      "visual": "Луцилий смеётся и энергично отвечает, его взгляд направлен к Сенеке.",
+      "file": "frames-final/46.jpg"
+    },
+    {
+      "id": "47",
+      "start_frame": 2759,
+      "end_frame": 2841,
+      "subtitle": "Вечную жизнь не обещаем. Но ещё одно мудрое письмо — вполне.",
+      "visual": "Оба смеются у той же колонны; двухплан, Сенека слева, Луцилий справа.",
+      "file": "frames-final/47.jpg"
+    },
+    {
+      "id": "48",
+      "start_frame": 2841,
+      "end_frame": 2923,
+      "subtitle": "Вечную жизнь не обещаем. Но ещё одно мудрое письмо — вполне.",
+      "visual": "Сенека показывает свиток следующего письма; Луцилий улыбается, заключительный живой кадр перед фирменной анимацией.",
+      "file": "frames-final/48.jpg"
+    }
+  ],
+  "original_brand_outro": {
+    "start_frame": 2923,
+    "end_frame": 3042,
+    "source": "videos/002-reading/downloads/seneca-02-final.mp4",
+    "source_start": 50.3,
+    "text": "Лайк за жизнь! И подписывайся на канал.",
+    "original_animation": true
+  },
+  "publish_to_youtube": false,
+  "qa": {
+    "must_reject": [
+      "character face drift",
+      "clothing drift",
+      "location drift",
+      "lighting discontinuity",
+      "unrelated scene",
+      "embedded subtitles",
+      "collage crop",
+      "duplicate composition",
+      "incorrect pronunciation"
+    ],
+    "review_all_frames": true,
+    "require_actual_decoded_video": true,
+    "require_visual_approval_hash_per_frame": true
+  },
+  "approval_file": "production-final/approved-sha256.json"
+}

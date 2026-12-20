@@ -1,0 +1,365 @@
+{
+  "episode": 5,
+  "status": "SCRIPT_AND_SHOT_PLAN_READY__ASSETS_NOT_RENDERED",
+  "source": "https://ancientrome.ru/antlitr/t.htm?a=1346570005",
+  "adaptation": "Авторский диалог и пересказ письма V, не дословные цитаты.",
+  "title": "СЕНЕКА\nПисьмо V к Луцилию\nМудрость без показухи",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "shot_seconds_target": [
+      2,
+      4
+    ]
+  },
+  "continuity": {
+    "reference_branch": "stoicism-seneca-04-draft",
+    "reference_paths": [
+      "videos/001-time/frames/thumbs/05-seneca.jpg",
+      "videos/001-time/frames/thumbs/08-lucilius.jpg",
+      "videos/001-time/frames/thumbs/19-friends.jpg"
+    ],
+    "seneca": "Same mature Mediterranean face, receding dark-gray curly hair, short graying beard, cream linen tunic, sand/ochre drape.",
+    "lucilius": "Same younger clean-shaven Mediterranean face, dark curly hair, gray-blue linen tunic, brown belt. No new actor.",
+    "location": "Same Roman seaside villa terrace, cream columns, pink bougainvillea, olive foliage, blue Mediterranean water, wooden table; consistent geography and warm daylight.",
+    "axis": "Seneca screen left, Lucilius screen right.",
+    "frames": "Individual new 9:16 images. No contact sheets or crops, no embedded captions, no duplicated images. Verify faces and wardrobe against originals."
+  },
+  "audio": {
+    "voice": "Original author voice only; Qwen3-TTS 0.6B CPU voice profile used in episodes I–IV; no substitute voices.",
+    "pronunciation": "Се́нека, Луци́лий, Луци́лия. Audition proper names separately. Do not cut phonemes or borrow different voice.",
+    "reference_loudness": "Use approved Seneca-IV-louder.mp4 as reference; compare speech loudness and peaks with episode III; target around -9 LUFS integrated only if speech remains natural, true peak <= -1 dBTP. Preserve music and avoid clipping.",
+    "timing": "Record before locking frames and subtitle timing. No artificial pauses or sped-up dialogue."
+  },
+  "subtitles": {
+    "narrator": "white",
+    "seneca": "yellow",
+    "lucilius": "yellow",
+    "font": "DejaVu Sans Bold",
+    "title_font": "DejaVu Serif Bold",
+    "safe_area": "match approved episode IV; readable on iPhone",
+    "wording": "exact spoken text"
+  },
+  "outro": "Use original channel visual outro, no substitutions; new CTA spoken in original voice.",
+  "publish_to_youtube": false,
+  "lines": [
+    {
+      "id": 1,
+      "role": "lucilius",
+      "text": "Я решил стать настоящим философом!"
+    },
+    {
+      "id": 2,
+      "role": "seneca",
+      "text": "А почему ты такой неопрятный?"
+    },
+    {
+      "id": 3,
+      "role": "lucilius",
+      "text": "Чтобы все видели, что мне всё равно, что обо мне думают!"
+    },
+    {
+      "id": 4,
+      "role": "seneca",
+      "text": "Значит, тебе всё-таки не всё равно."
+    },
+    {
+      "id": 5,
+      "role": "narrator",
+      "text": "В пятом письме Сенека хвалит стремление Луцилия стать лучше. Но предупреждает: не превращай мудрость в спектакль."
+    },
+    {
+      "id": 6,
+      "role": "narrator",
+      "text": "Не нужно носить грязную одежду, спать на голой земле или презирать деньги, чтобы доказать свою простоту."
+    },
+    {
+      "id": 7,
+      "role": "narrator",
+      "text": "Философия учит умеренности, а не самоистязанию. Она должна помогать нам жить среди людей, а не отталкивать их."
+    },
+    {
+      "id": 8,
+      "role": "narrator",
+      "text": "Представь два кубка: один серебряный, другой глиняный. Мудрость не в том, какой из них ты выбрал."
+    },
+    {
+      "id": 9,
+      "role": "narrator",
+      "text": "Она в том, останешься ли ты тем же человеком, если завтра дорогого кубка не станет."
+    },
+    {
+      "id": 10,
+      "role": "narrator",
+      "text": "В конце письма Сенека напоминает: страх и надежда часто связаны одной цепью."
+    },
+    {
+      "id": 11,
+      "role": "narrator",
+      "text": "Когда всё счастье мы связываем с будущим, начинаем бояться, что оно не наступит."
+    },
+    {
+      "id": 12,
+      "role": "narrator",
+      "text": "Поэтому учись ценить то, что есть сейчас, и становись лучше не для чужих взглядов."
+    },
+    {
+      "id": 13,
+      "role": "lucilius",
+      "text": "Так что, теперь можно нормально одеваться?"
+    },
+    {
+      "id": 14,
+      "role": "seneca",
+      "text": "Да. Только мудрость не забудь."
+    },
+    {
+      "id": 15,
+      "role": "narrator",
+      "text": "Лайк за мудрость без показухи. И подписывайся на канал!"
+    }
+  ],
+  "shots": [
+    {
+      "id": "01",
+      "line": 1,
+      "role": "lucilius",
+      "visual": "Луцилий торжественно входит на террасу в своей привычной серо-синей тунике, слегка запылённой; в руке свёрнутый плащ.",
+      "file": "frames/01.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "02",
+      "line": 1,
+      "role": "lucilius",
+      "visual": "Крупный план довольного Луцилия, он указывает на небольшое пятно пыли на тунике.",
+      "file": "frames/02.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "03",
+      "line": 2,
+      "role": "seneca",
+      "visual": "Сенека слева у стола приподнимает бровь, доброжелательно улыбается.",
+      "file": "frames/03.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "04",
+      "line": 3,
+      "role": "lucilius",
+      "visual": "Луцилий уверенно разводит руками, затем косится в сторону проходящих людей.",
+      "file": "frames/04.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "05",
+      "line": 3,
+      "role": "lucilius",
+      "visual": "Деталь: Луцилий поправляет складку туники, пытаясь выглядеть нарочито небрежно.",
+      "file": "frames/05.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "06",
+      "line": 4,
+      "role": "seneca",
+      "visual": "Сенека с лёгкой улыбкой отвечает, Луцилий задумчиво опускает руки.",
+      "file": "frames/06.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "07",
+      "line": 5,
+      "role": "narrator",
+      "visual": "Сенека разворачивает папирус на знакомом деревянном столе.",
+      "file": "frames/07.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "08",
+      "line": 5,
+      "role": "narrator",
+      "visual": "Крупный план руки с тростниковым пером над папирусом без читаемого текста.",
+      "file": "frames/08.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "09",
+      "line": 5,
+      "role": "narrator",
+      "visual": "Луцилий присаживается напротив учителя и внимательно слушает.",
+      "file": "frames/09.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "10",
+      "line": 6,
+      "role": "narrator",
+      "visual": "Деталь чистой сложенной льняной ткани рядом с привычным плащом.",
+      "file": "frames/10.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "11",
+      "line": 6,
+      "role": "narrator",
+      "visual": "Луцилий смотрит на скамью с обычной льняной подушкой.",
+      "file": "frames/11.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "12",
+      "line": 6,
+      "role": "narrator",
+      "visual": "На столе лежат несколько римских монет рядом с простым глиняным кувшином.",
+      "file": "frames/12.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "13",
+      "line": 7,
+      "role": "narrator",
+      "visual": "Сенека подаёт Луцилию чашу воды.",
+      "file": "frames/13.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "14",
+      "line": 7,
+      "role": "narrator",
+      "visual": "На заднем плане по той же террасе спокойно проходит слуга с корзиной хлеба.",
+      "file": "frames/14.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "15",
+      "line": 7,
+      "role": "narrator",
+      "visual": "Герои дружелюбно приветствуют проходящего человека.",
+      "file": "frames/15.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "16",
+      "line": 8,
+      "role": "narrator",
+      "visual": "Предметный план серебряного и глиняного кубков на одном столе.",
+      "file": "frames/16.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "17",
+      "line": 8,
+      "role": "narrator",
+      "visual": "Луцилий берёт глиняный кубок, Сенека держит серебряный.",
+      "file": "frames/17.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "18",
+      "line": 8,
+      "role": "narrator",
+      "visual": "Крупный план спокойного лица Сенеки, он ставит кубок на стол.",
+      "file": "frames/18.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "19",
+      "line": 9,
+      "role": "narrator",
+      "visual": "На столе остаётся глиняный кубок; Сенека спокойно продолжает беседу.",
+      "file": "frames/19.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "20",
+      "line": 9,
+      "role": "narrator",
+      "visual": "Луцилий задумчиво смотрит на свою ладонь и простой кубок.",
+      "file": "frames/20.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "21",
+      "line": 10,
+      "role": "narrator",
+      "visual": "Сенека указывает на горизонт за балюстрадой.",
+      "file": "frames/21.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "22",
+      "line": 10,
+      "role": "narrator",
+      "visual": "Крупный план небольшой бронзовой цепочки на деревянном столе как метафоры.",
+      "file": "frames/22.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "23",
+      "line": 11,
+      "role": "narrator",
+      "visual": "Луцилий тревожно смотрит на дальний корабль в море с террасы.",
+      "file": "frames/23.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "24",
+      "line": 11,
+      "role": "narrator",
+      "visual": "Крупный план Луцилия, он перестаёт теребить край плаща.",
+      "file": "frames/24.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "25",
+      "line": 12,
+      "role": "narrator",
+      "visual": "Оба героя стоят у знакомой колонны в тёплом солнечном свете.",
+      "file": "frames/25.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "26",
+      "line": 12,
+      "role": "narrator",
+      "visual": "Широкий план террасы, цветущие бугенвиллии, спокойное море и оба персонажа.",
+      "file": "frames/26.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "27",
+      "line": 13,
+      "role": "lucilius",
+      "visual": "Луцилий с улыбкой держит привычный чистый плащ.",
+      "file": "frames/27.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "28",
+      "line": 14,
+      "role": "seneca",
+      "visual": "Сенека улыбается и жестом приглашает друга к столу.",
+      "file": "frames/28.jpg",
+      "status": "missing"
+    },
+    {
+      "id": "29",
+      "line": 15,
+      "role": "narrator",
+      "visual": "Оба героя смеются у стола, дружеский финальный двухплан.",
+      "file": "frames/29.jpg",
+      "status": "missing"
+    }
+  ],
+  "qa": [
+    "Check all images individually against references",
+    "Audition speech, names, stress and intonation; no approval without listening",
+    "Check subtitle colors, text, alignment and safe zones",
+    "Measure audio loudness and peaks",
+    "Verify 1080x1920, 30 fps, audio/video sync and complete decode",
+    "No publishing without user confirmation"
+  ]
+}
