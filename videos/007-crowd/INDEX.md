@@ -1,8 +1,13 @@
 # Письмо VII — Как не стать рабом чужого мнения?
 
-**Статус:** новая монтажная версия с музыкой, требуется проверка произношения и исторических деталей. Не опубликовано.
+**Статус:** повествовательная переработка в производстве. Предыдущий MP4 оставлен для сравнения, не считать финальным. Не опубликовано.
 
-## Материалы
+## Новая версия
+- [Новый сценарий, 195 слов](https://github.com/Genocide12/youtube-studio/blob/stoicism-seneca-07-narrative/videos/007-crowd/production/manifest-narrative.json)
+- [Генерация всех реплик исходным голосовым профилем и восстановление музыки II выпуска](https://github.com/Genocide12/youtube-studio/actions/runs/50590914427)
+- Сохранить канон персонажей, шрифт и планы от 3 с. Музыку не заменять похожим треком. Финальный MP4 только после проверки.
+
+## Предыдущая версия
 - [Смотреть MP4 на Google Диске](https://drive.google.com/file/d/1CXxDw1_GiqhmLUtWEIcc6DC8AybJOLkA/view)
 - [Исходники монтажа: 25 PNG, музыка, субтитры, таймлайн, контрольные изображения](https://drive.google.com/file/d/1BdChsOWbRv15H4NZY1aP2OXmZsVU7I8r/view)
 - [Сценарий](production/manifest.json) · [51 голосовой дубль](https://github.com/Genocide12/youtube-studio/actions/runs/50445415579)
