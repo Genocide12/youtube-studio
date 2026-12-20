@@ -1,0 +1,371 @@
+{
+  "episode": 7,
+  "title": "Как не стать рабом чужого мнения?",
+  "series": "Философия вне времени",
+  "source": {
+    "work": "Нравственные письма к Луцилию",
+    "letter": "VII",
+    "url": "https://thestoiclibrary.com/letters/7",
+    "note": "Связный авторский пересказ §§ 1–3, 6–12; начальный и финальный диалоги вымышлены. Не выдавать пересказ за дословную цитату. Арена не показывается."
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "min_shot_seconds": 3,
+    "target_shot_seconds": [
+      3,
+      5
+    ],
+    "subtitles": {
+      "narrator": "white",
+      "characters": "yellow"
+    },
+    "voice": "One original episode I speaker reference for every role; full phrases; no other voice or inserted words",
+    "intro": "same template as VI, VII",
+    "outro": "approved previous episode, no old captions",
+    "publish": false,
+    "music": "Exact episode II soundtrack, from verified published mix minus aligned dry speech, not substitute score"
+  },
+  "visual_lock": {
+    "reference": "approved episodes I–III, daytime seaside villa",
+    "seneca": "older receding grey curls, short grey beard, cream linen tunic, muted ochre mantle",
+    "lucilius": "young clean-shaven dark curls, plain grey-blue tunic, brown belt",
+    "exclude": "red imperial capes, gold brooches, poster art, sunset, alternate faces, repeated compositions, collages, text baked into images"
+  },
+  "lines": [
+    {
+      "index": 0,
+      "role": "lucilius",
+      "text": "Сегодня я весь день спорил на площади!",
+      "tts_stress": "Сегодня я весь день спорил на пло́щади!",
+      "section": null,
+      "kind": "fictional_dialogue",
+      "scenes": [
+        "Луцилий рассказывает о споре на вилле"
+      ]
+    },
+    {
+      "index": 1,
+      "role": "seneca",
+      "text": "И что ты узнал?",
+      "tts_stress": "И что ты узна́л?",
+      "section": null,
+      "kind": "fictional_dialogue",
+      "scenes": [
+        "Сенека внимательно слушает"
+      ]
+    },
+    {
+      "index": 2,
+      "role": "lucilius",
+      "text": "Что мне нужно спорить ещё громче!",
+      "tts_stress": "Что мне нужно спорить ещё громче!",
+      "section": null,
+      "kind": "fictional_dialogue",
+      "scenes": [
+        "Луцилий эмоционально жестикулирует"
+      ]
+    },
+    {
+      "index": 3,
+      "role": "narrator",
+      "text": "В седьмом письме философ рассказывает, как однажды отправился на римские зрелища, надеясь немного отдохнуть.",
+      "tts_stress": "В седьмо́м письме фило́соф расска́зывает, как одна́жды отпра́вился на ри́мские зре́лища, наде́ясь немного отдохну́ть.",
+      "section": 3,
+      "kind": "paraphrase",
+      "scenes": [
+        "Римский форум, люди идут на зрелище",
+        "Сенека в толпе"
+      ]
+    },
+    {
+      "index": 4,
+      "role": "narrator",
+      "text": "Но вместо отдыха он увидел жестокость. Люди вокруг радовались чужим страданиям.",
+      "tts_stress": "Но вместо отдыха он увидел жесто́кость. Люди вокруг ра́довались чужи́м страда́ниям.",
+      "section": 3,
+      "kind": "paraphrase",
+      "scenes": [
+        "Лица зрителей; арену не показывать",
+        "Сенека уходит со зрелища"
+      ]
+    },
+    {
+      "index": 5,
+      "role": "narrator",
+      "text": "Возвращаясь домой, он заметил страшную вещь: даже простое присутствие среди такой толпы меняет человека.",
+      "tts_stress": "Возвраща́ясь домой, он заме́тил страшную вещь: даже простое прису́тствие среди такой толпы́ меняет человека.",
+      "section": 1,
+      "kind": "paraphrase",
+      "scenes": [
+        "Сенека возвращается на виллу",
+        "Сенека в тени колонн"
+      ]
+    },
+    {
+      "index": 6,
+      "role": "narrator",
+      "text": "После общения с людьми к нему возвращались привычки, от которых он давно пытался избавиться.",
+      "tts_stress": "После обще́ния с людьми к нему возвраща́лись привы́чки, от которых он давно пытался изба́виться.",
+      "section": 1,
+      "kind": "paraphrase",
+      "scenes": [
+        "Сенека пишет письмо",
+        "Папирус и тростниковое перо"
+      ]
+    },
+    {
+      "index": 7,
+      "role": "narrator",
+      "text": "Чужая злость передаётся незаметно. В какой-то момент ты уже не понимаешь, где твои мысли, а где мысли окружающих.",
+      "tts_stress": "Чужа́я злость передаётся незаме́тно. В какой-то момент ты уже не понимаешь, где твои мысли, а где мысли окружа́ющих.",
+      "section": 2,
+      "kind": "editorial_application",
+      "scenes": [
+        "Спорящие горожане",
+        "Луцилий размышляет у моря"
+      ]
+    },
+    {
+      "index": 8,
+      "role": "narrator",
+      "text": "Поэтому он советует другу не подражать дурным людям только потому, что их много.",
+      "tts_stress": "Поэтому он советует другу не подража́ть дурным людям только потому, что их много.",
+      "section": 8,
+      "kind": "paraphrase",
+      "scenes": [
+        "Сенека наставляет Луцилия"
+      ]
+    },
+    {
+      "index": 9,
+      "role": "narrator",
+      "text": "Но и ненавидеть их за то, что они не похожи на тебя, тоже не нужно.",
+      "tts_stress": "Но и ненави́деть их за то, что они не похожи на тебя, тоже не нужно.",
+      "section": 8,
+      "kind": "paraphrase",
+      "scenes": [
+        "Луцилий внимательно слушает"
+      ]
+    },
+    {
+      "index": 10,
+      "role": "narrator",
+      "text": "Лучше проводить время с теми, кто помогает тебе стать лучше. И помогать им в ответ.",
+      "tts_stress": "Лучше проводи́ть время с теми, кто помогает тебе стать лучше. И помогать им в ответ.",
+      "section": 8,
+      "kind": "paraphrase",
+      "scenes": [
+        "Герои идут по саду",
+        "Разговор с другом"
+      ]
+    },
+    {
+      "index": 11,
+      "role": "narrator",
+      "text": "Ведь мы учимся, когда учим других.",
+      "tts_stress": "Ведь мы у́чимся, когда у́чим других.",
+      "section": 8,
+      "kind": "paraphrase",
+      "scenes": [
+        "Луцилий объясняет мысль собеседнику"
+      ]
+    },
+    {
+      "index": 12,
+      "role": "narrator",
+      "text": "В конце письма философ вспоминает мысль: даже если тебя слушает всего один человек, это не делает твой труд бессмысленным.",
+      "tts_stress": "В конце письма фило́соф вспомина́ет мысль: даже если тебя слушает всего один человек, это не делает твой труд бессмы́сленным.",
+      "section": 9,
+      "kind": "paraphrase",
+      "scenes": [
+        "Сенека пишет",
+        "Один слушатель"
+      ]
+    },
+    {
+      "index": 13,
+      "role": "narrator",
+      "text": "Тебе не обязательно нравиться всем. Важно, чтобы твои поступки не противоречили тому, во что ты веришь.",
+      "tts_stress": "Тебе не обяза́тельно нра́виться всем. Важно, чтобы твои посту́пки не противоре́чили тому, во что ты веришь.",
+      "section": 12,
+      "kind": "editorial_application",
+      "scenes": [
+        "Луцилий спокойно смотрит на море",
+        "Герои на прогулке"
+      ]
+    },
+    {
+      "index": 14,
+      "role": "lucilius",
+      "text": "Так что мне больше не спорить со всем Римом?",
+      "tts_stress": "Так что мне больше не спорить со всем Ри́мом?",
+      "section": null,
+      "kind": "fictional_dialogue",
+      "scenes": [
+        "Луцилий с улыбкой задаёт вопрос"
+      ]
+    },
+    {
+      "index": 15,
+      "role": "seneca",
+      "text": "Попробуй сначала договориться с самим собой.",
+      "tts_stress": "Попро́буй сначала договори́ться с самим собой.",
+      "section": null,
+      "kind": "fictional_dialogue",
+      "scenes": [
+        "Сенека с доброй иронией отвечает"
+      ]
+    },
+    {
+      "index": 16,
+      "role": "narrator",
+      "text": "Лайк за свободу мысли. И подписывайся на канал!",
+      "tts_stress": "Лайк за свободу мысли. И подписывайся на канал!",
+      "section": null,
+      "kind": "fictional_dialogue",
+      "scenes": [
+        "Оригинальная анимация подписки"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "scene": "Луцилий рассказывает о споре на вилле",
+      "id": "01"
+    },
+    {
+      "line": 1,
+      "scene": "Сенека внимательно слушает",
+      "id": "02"
+    },
+    {
+      "line": 2,
+      "scene": "Луцилий эмоционально жестикулирует",
+      "id": "03"
+    },
+    {
+      "line": 3,
+      "scene": "Римский форум, люди идут на зрелище",
+      "id": "04"
+    },
+    {
+      "line": 3,
+      "scene": "Сенека в толпе",
+      "id": "05"
+    },
+    {
+      "line": 4,
+      "scene": "Лица зрителей; арену не показывать",
+      "id": "06"
+    },
+    {
+      "line": 4,
+      "scene": "Сенека уходит со зрелища",
+      "id": "07"
+    },
+    {
+      "line": 5,
+      "scene": "Сенека возвращается на виллу",
+      "id": "08"
+    },
+    {
+      "line": 5,
+      "scene": "Сенека в тени колонн",
+      "id": "09"
+    },
+    {
+      "line": 6,
+      "scene": "Сенека пишет письмо",
+      "id": "10"
+    },
+    {
+      "line": 6,
+      "scene": "Папирус и тростниковое перо",
+      "id": "11"
+    },
+    {
+      "line": 7,
+      "scene": "Спорящие горожане",
+      "id": "12"
+    },
+    {
+      "line": 7,
+      "scene": "Луцилий размышляет у моря",
+      "id": "13"
+    },
+    {
+      "line": 8,
+      "scene": "Сенека наставляет Луцилия",
+      "id": "14"
+    },
+    {
+      "line": 9,
+      "scene": "Луцилий внимательно слушает",
+      "id": "15"
+    },
+    {
+      "line": 10,
+      "scene": "Герои идут по саду",
+      "id": "16"
+    },
+    {
+      "line": 10,
+      "scene": "Разговор с другом",
+      "id": "17"
+    },
+    {
+      "line": 11,
+      "scene": "Луцилий объясняет мысль собеседнику",
+      "id": "18"
+    },
+    {
+      "line": 12,
+      "scene": "Сенека пишет",
+      "id": "19"
+    },
+    {
+      "line": 12,
+      "scene": "Один слушатель",
+      "id": "20"
+    },
+    {
+      "line": 13,
+      "scene": "Луцилий спокойно смотрит на море",
+      "id": "21"
+    },
+    {
+      "line": 13,
+      "scene": "Герои на прогулке",
+      "id": "22"
+    },
+    {
+      "line": 14,
+      "scene": "Луцилий с улыбкой задаёт вопрос",
+      "id": "23"
+    },
+    {
+      "line": 15,
+      "scene": "Сенека с доброй иронией отвечает",
+      "id": "24"
+    },
+    {
+      "line": 16,
+      "scene": "Оригинальная анимация подписки",
+      "id": "25"
+    }
+  ],
+  "release_gate": {
+    "require_full_phrase_audio": true,
+    "require_listening_for_stress": true,
+    "require_visual_reference_review": true,
+    "require_minimum_shot_90_frames": true,
+    "require_no_extra_captions": true,
+    "require_decode_check": true,
+    "do_not_publish": true
+  },
+  "revision": 2,
+  "revision_notes": "Continuous narrative; preserve approved first-episode characters and styling, min 3 sec plans. Narration uses no spoken proper names except Rome, avoiding previous name errors. No publication until approved."
+}
