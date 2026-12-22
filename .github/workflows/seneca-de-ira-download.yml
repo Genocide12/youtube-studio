@@ -1,0 +1,24 @@
+name: Seneca De Ira MP4
+on:
+  push:
+    branches: [seneca-de-ira-download]
+    paths: ['delivery/de-ira/part-*']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: delivery/de-ira
+          persist-credentials: false
+      - name: Verify the original and attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat delivery/de-ira/part-* > Seneca-De-Ira-Revision.mp4
+          echo "0a61d9e085cecea7b486221bc6ef7755c716274830506aa83d178cedb68abdfc  Seneca-De-Ira-Revision.mp4" | sha256sum --check
+          gh release create seneca-de-ira-01 Seneca-De-Ira-Revision.mp4 --target "$GITHUB_SHA" --latest=false --title 'Сенека. О гневе · Часть I' --notes 'Философия вне времени · 11 мин 54 с · Full HD · Русская озвучка и субтитры.'
