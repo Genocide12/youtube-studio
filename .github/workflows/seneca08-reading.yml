@@ -1,0 +1,110 @@
+name: Seneca VIII reading
+on:
+  push:
+    branches: [stoicism-seneca-08-reading]
+    paths: ['.github/workflows/seneca08-reading.yml']
+permissions:
+  contents: read
+jobs:
+  reading:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Prepare reading
+        run: |
+          set -eu
+          test -s videos/001-time/downloads/seneca-01.mp4
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends ffmpeg libsndfile1 sox
+          pip install --no-cache-dir torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir qwen-tts==0.1.1 scipy 'numpy<2.4' 'huggingface_hub<1.0'
+      - name: Read the first two paragraphs in the series voice
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set -eu
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          lines = [
+              'Сене́ка приветствует своего Луци́лия.',
+              'Ты велишь мне, пишешь ты, избегать толпы,',
+              'уединиться и довольствоваться одобрением собственной совести.',
+              'А как же ваше наставление трудиться до самой смерти?',
+              'Неужели ты думаешь, что я склоняю тебя к безделью?',
+              'Я для того и укрылся за запертой дверью,',
+              'чтобы быть полезным большему числу людей.',
+              'Ни дня не провожу в праздности.',
+              'Даже часть ночи отвожу занятиям.',
+              'Сну я уступаю, лишь когда он меня одолеет.',
+              'Я отошёл и от людей, и от дел, прежде всего от собственных.',
+              'Теперь я занят делами потомков.',
+              'Для них записываю всё, что может им пригодиться.',
+              'Будь здоров!'
+          ]
+          part = int(os.environ['PART'])
+          base = Path("automation/seneca02")
+          src = (base/"record.py").read_text()
+          assert "voice=model.create_voice_clone_prompt(ref_audio=speech_ref()," in src
+          src = src.replace("non_streaming_mode=False","non_streaming_mode=True").replace("temperature=.74","temperature=.62").replace("subtalker_temperature=.78","subtalker_temperature=.70")
+          src = src.replace("max(75, int(max(map(len,texts))*1.55+35))","max(120, int(max(map(len,texts))*2.3+70))")
+          (base/"record08.py").write_text(src)
+          takes = []
+          for i in range(part,len(lines),3):
+              line = lines[i]
+              alt = line.replace("́","").replace("Сенека","Сенэка")
+              takes.append(f'l{i:02d}a {line}\nl{i:02d}b {alt}')
+          (base/"takes").mkdir(exist_ok=True)
+          (base/"takes"/"episode08.txt").write_text("\n\n".join(takes))
+          PY
+          python -u automation/seneca02/record08.py episode08
+      - name: Package encrypted takes for review
+        run: |
+          set -eu
+          cat > recipient.crt <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEGzCCAoOgAwIBAgIUeLFmwEYWfGjEtEYJmy3tNzfIpqIwDQYJKoZIhvcNAQEL
+          BQAwHTEbMBkGA1UEAwwSU2VuZWNhLVZJSUktUmV2aWV3MB4XDTI2MTIyNzExNTEz
+          N1oXDTI3MDEwNDExNTEzN1owHTEbMBkGA1UEAwwSU2VuZWNhLVZJSUktUmV2aWV3
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAnEganDnPIb+W6aySRjk0
+          6bASsGFij3RjtjCuBxTGXx5z9k5Q22GPpKByMXjrYA2zAaaITHwDORUFlB54557W
+          SiyCr1AT2qOGxQjAez5ImF2l4DB58joNvypHZR3SI5TMuRoG5uSdui3fJgdj4vwa
+          Z3wJpqg/yca32RFhZ0otOAoZ/N53YS5lJbR3OLktiy9cEKqelEJt8IO3lvt0jf5F
+          Q7o4wf/ndEfD4iwum1Qg+C3ZyquW3Zpule0RUKkUme9YxHIo137yUK4pgsTMQtYh
+          09xFtCnleXr8QScBhF6jAdWnM87OBIOcKD04qKntAGhSSty0C0t9cxsB+sKppp0B
+          EXsOhzmliw8MreWUG+sWi9l32cQowUP/nxg0hd4N/lPzypHWKS9wd77JDNV8Q+uy
+          TSa20hoNNHY6qBX1qmDdNeYCe+DAz667n7daVVwZtAt/XBv1BxQlC/LJlwlDK+V7
+          VWic/qJJQb/Cse3hKkJRtxmsAUeJ7z0sjQFxITNvRIl7AgMBAAGjUzBRMB0GA1Ud
+          DgQWBBTxwj51ggs0RLN1aTUC9E02ZkPTKjAfBgNVHSMEGDAWgBTxwj51ggs0RLN1
+          aTUC9E02ZkPTKjAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBgQAd
+          cJJxUQSMLXCybOENMchqlc+Cx91fdulfIYJxjvtbC2jBxPCD7/iGzII07OOEvj4J
+          oLVRbxf0xnbvWEw19A/yBe8ADduF5zv025J2BMaHtGQGBHqfq2sopL0dyE4GUX1o
+          NdBd/28iGqnC+bBD+ykspZWnAScz0Z96zfrz6FWXqfA9k8VBER7dk+FJXzAyWIwE
+          Dz/HU1sceQsVb/75TCcZ03cxi/ClLHobe0upH+4/UXIOlL0KEGGryRoAWQaY2K9J
+          C0OrhinZ438k3L9ErSKu2Dv9CoQifc/PNdVcwhFARDSksIqLN+NgSPNCOioFTr5U
+          4fEbWuMxUk1IZt0JvohzSkkqbuKBoKxdCcdDHvHIuI2BRr74W3EQlllfvSpeZ+Qw
+          oyVnHhspr7nA2L3/OPunPsfKuR/yeGknmdl9vXF0UmVpYcNjkUzMo0UImaBMgjRT
+          MowuRmIvR+x49MfUxMRd+lQOUpBEu4vuz8NUp2w9iT/nfes7O8Agrwui2FewOKE=
+          -----END CERTIFICATE-----
+          CERT
+          tar -cf takes.tar output/l*.wav
+          openssl cms -encrypt -binary -aes-256-cbc -in takes.tar -outform DER -out voice-${{ matrix.part }}.cms recipient.crt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reading-${{ matrix.part }}
+          path: voice-*.cms
+          retention-days: 1
+          if-no-files-found: error
