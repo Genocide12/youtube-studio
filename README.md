@@ -15,7 +15,7 @@
 | V | [Как жить спокойно в мире хаоса?](videos/005-moderation/INDEX.md) | Видео на Drive |
 | VI | [Как стать другом самому себе?](videos/006-self-friendship/INDEX.md) | Одобрено |
 | VII | [Как не стать рабом чужого мнения?](videos/007-crowd/INDEX.md) | Переработка |
-| VIII | [Об уединении философа](videos/008-solitude/INDEX.md) | Русская версия с CTA — на просмотре |
+| VIII | [Об уединении философа](videos/008-solitude/INDEX.md) | RU одобрена; EN на просмотре |
 
 ### Эталон персонажей — письмо I
 
