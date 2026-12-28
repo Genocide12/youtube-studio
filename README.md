@@ -16,7 +16,7 @@
 | VI | [Как стать другом самому себе?](videos/006-self-friendship/INDEX.md) | Одобрено |
 | VII | [Как не стать рабом чужого мнения?](videos/007-crowd/INDEX.md) | Переработка |
 | VIII | [Об уединении философа](videos/008-solitude/INDEX.md) | RU одобрена; EN на просмотре |
-| IX | [Зачем мудрому друзья?](videos/009-friendship/INDEX.md) | RU/EN на просмотре |
+| IX | [Зачем мудрому друзья?](videos/009-friendship/INDEX.md) | RU v2 и EN на просмотре |
 
 ### Эталон персонажей — письмо I
 
